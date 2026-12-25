@@ -1,0 +1,20 @@
+[package]
+name = "dawatchface-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "dawatchface-cli"
+path = "src/main.rs"
+
+[dependencies]
+dawatchface-core.workspace = true
+dawatchface-ble.workspace = true
+anyhow.workspace = true
+env_logger.workspace = true
+image.workspace = true
+log.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
