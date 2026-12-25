@@ -82,7 +82,7 @@
 
 ### Uploading watch faces
 
-daWatchFace can't upload to your watch yet. **daWatch**, my Da Fit mod, is coming out very soon and supports uploading `.bin` watch faces. At launch, custom watch face installation will only work on **JieLi chip** watches, with more chips to follow.
+daWatchFace doesn't support upload to the watch yet. **daWatch** (my Da Fit mod) is coming out very soon and supports uploading `.bin` watch faces. At launch, custom watch face installation will only work on **JieLi chip** watches, more chips will get support later.
 
 ## 📦 Getting the app
 
@@ -217,9 +217,9 @@ Forks and merge requests are welcome, as long as you follow the GPLv3 license. I
 
 ### Become a tester
 
-Do you have a watch that uses an unsupported face format? Testing it would help me add support. Open an issue or contact me on Discord (**@itzzzneoo**).
+Do you have a watch that uses an unsupported face format? Becoming a tester will help me add support for it. Open an issue or contact me on Discord (**@itzzzneoo**).
 
-Testers run experimental software, which may not work correctly and **can brick your watch**. I am not responsible for anything that may happen to it.
+Testers run experimental software, which may not work correctly and **can brick your watch**. I am not responsible for anything that may happen.
 
 ## 📄 License
 
