@@ -27,7 +27,7 @@
 ---
 
 > [WARNING]
-> **Identify your watch's face format before using this app.** Uploading the wrong format can make your watch bootloop. Some watches have a fallback and recover after a few minutes, but **some don't**. Use this software at your own risk. I am not responsible for any damage to your watch.
+> **Identify your watch's face format and resolution before using this app.** Uploading the wrong format or wrong resolution can make your watch bootloop. Some watches have a fallback and recover after a few minutes, but **some don't**. Use this software at your own risk. I am not responsible for any damage to your watch.
 
 ## 📸 Screenshots
 
@@ -57,8 +57,9 @@
 | Preview image rendering                              | ✅ Supported    |
 | `.bin` watch face export                             | ✅ Supported    |
 | Project saving                                       | ✅ Supported    |
-| Other elements (date, steps, weather, battery, etc.) | 🔜 Coming soon |
+| Other elements (date, steps, weather, battery, etc.) | 🗓️ Planned     |
 | Uploading to the watch                               | 🔜 Coming soon |
+| Identifying watch face format used by your watch     | 🔜 Coming soon |
 
 ### Watch face formats
 
@@ -72,7 +73,14 @@
 
 > *Some Da Fit watches (mainly SiFli chip watches) do not use the generic Da Fit/MoYoung formats, instead they use a custom format. Watches that use custom formats are not supported by this app.
 
-### Platforms
+### Resolutions
+
+| Resolution               | Status      |
+| ------------------------ |:-----------:|
+| 240 × 296                | ✅ Supported |
+| Other common resolutions | 🗓️ Planned  |
+
+## Platforms
 
 | Platform        | Status         |
 | --------------- |:--------------:|
