@@ -26,6 +26,10 @@ const CARD_GAP: f32 = 16.0;
 const CARD_PAD: f32 = 10.0;
 const THUMB_H_F: f32 = (CARD_W - 2.0 * CARD_PAD) * (163.0 / 140.0);
 
+/// Resolution options shown in the New project dialog. Only the fixed
+/// 240 × 296 layout implemented by this build is offered.
+const RESOLUTIONS: &[&str] = &["240 × 296"];
+
 enum LibAction {
     Open(String),
     OpenCorrupt(String),
@@ -507,17 +511,15 @@ impl WatchFaceApp {
                     .auto_shrink([false, true])
                     .show(ui, |ui| {
                         ui.spacing_mut().item_spacing = Vec2::new(0.0, 8.0);
-                        type_card(
-                            ui,
-                            true,
-                            "New Format",
-                            "0x23",
-                            Some(("Supported", theme::ACCENT, theme::ACCENT_SOFT)),
-                        );
+                        type_card(ui, true, "v2 New Format", "0x23", None);
                         type_card_disabled(ui, "Type A", "0x04");
                         type_card_disabled(ui, "Type B", "0x84");
                         type_card_disabled(ui, "Type C", "0x81");
                     });
+                ui.add_space(12.0);
+                theme::caption(ui, "RESOLUTION");
+                ui.add_space(4.0);
+                resolution_picker(ui);
                 if let Some(err) = &draft.error {
                     ui.add_space(4.0);
                     ui.add(
@@ -824,8 +826,34 @@ fn show_about_tab(ui: &mut Ui) {
     });
 }
 
-/// A visibly disabled watch-type card with a Coming soon badge. It looks like
-/// the enabled card but is greyed out and cannot be selected.
+/// Resolution dropdown for the New project dialog. Only the supported
+/// 240 × 296 layout is listed.
+fn resolution_picker(ui: &mut Ui) {
+    let selected = RESOLUTIONS[0];
+    let width = ui.available_width();
+    egui::ComboBox::from_id_salt("new_project_resolution")
+        .width(width)
+        .selected_text(
+            RichText::new(selected)
+                .font(theme::font_w(13.5, Weight::Medium))
+                .color(theme::TEXT),
+        )
+        .show_ui(ui, |ui| {
+            ui.set_min_width((width - 18.0).max(220.0));
+            ui.spacing_mut().item_spacing.y = 2.0;
+            for label in RESOLUTIONS {
+                if ui
+                    .add(egui::Button::selectable(*label == selected, *label))
+                    .clicked()
+                {
+                    ui.close();
+                }
+            }
+        });
+}
+
+/// A visibly disabled watch-type card. It looks like the enabled card but is
+/// greyed out and cannot be selected.
 fn type_card_disabled(ui: &mut Ui, title: &str, subtitle: &str) -> egui::Response {
     let width = ui.available_width();
     let (rect, resp) = ui.allocate_exact_size(Vec2::new(width, 58.0), Sense::hover());
@@ -852,7 +880,7 @@ fn type_card_disabled(ui: &mut Ui, title: &str, subtitle: &str) -> egui::Respons
         Icon::Lock,
         theme::FAINT,
     );
-    let btext = "Coming soon";
+    let btext = "Not supported yet";
     let bw = text_width(painter, btext, theme::font_w(11.0, Weight::Medium)) + 16.0;
     let br = Rect::from_min_size(
         Pos2::new(rect.right() - 14.0 - bw, rect.center().y - 10.0),
