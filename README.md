@@ -90,7 +90,7 @@
 
 ### Uploading watch faces
 
-daWatchFace doesn't support uploading to the watch yet. **daWatch** (my Da Fit mod and daWatchFace's sibling project) supports uploading .bin watch faces to the watch. It currently only supports watches with JieLi chips, so until it gets support for more watches or daWatchFace gets support for uploading to the watch, you can use a third-party utility such as [wrist-canvas](https://github.com/vs182/wrist-canvas).
+daWatchFace doesn't support uploading to the watch yet. **[daWatch](https://github.com/itzzzneoo/daWatch)** (my Da Fit mod and daWatchFace's sibling project) supports uploading .bin watch faces to the watch. It currently only supports watches with JieLi chips, so until it gets support for more watches or daWatchFace gets support for uploading to the watch, you can use a third-party utility such as [wrist-canvas](https://github.com/vs182/wrist-canvas).
 
 ## 📦 Getting the app
 
