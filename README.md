@@ -90,7 +90,7 @@
 
 ### Uploading watch faces
 
-daWatchFace doesn't support upload to the watch yet. **daWatch** (my Da Fit mod) is coming out very soon and supports uploading `.bin` watch faces. At launch, custom watch face installation will only work on **JieLi chip** watches, more chips will get support later.
+daWatchFace doesn't support uploading to the watch yet. **daWatch** (my Da Fit mod and daWatchFace's sibling project) supports uploading .bin watch faces to the watch. It currently only supports watches with JieLi chips, so until it gets support for more watches or daWatchFace gets support for uploading to the watch, you can use a third-party utility such as [wrist-canvas](https://github.com/vs182/wrist-canvas).
 
 ## 📦 Getting the app
 
@@ -101,14 +101,12 @@ The executable is unsigned, so Windows SmartScreen may show a warning when you r
 
 Projects and settings are stored in `%APPDATA%\daWatchFace`.
 
-## 🔨 Building from source
+## Building from source
 
 ### Requirements
 
 - Windows 10 or 11
 - A stable Rust toolchain, **1.85 or newer** (edition 2024)
-
-No C compiler, Node, Python or .NET is needed at build or run time.
 
 ### Build and run
 
@@ -223,11 +221,13 @@ daWatchFace/
 
 Forks and merge requests are welcome, as long as you follow the GPLv3 license. If you find a bug, please open an issue.
 
+If this project helped you, please leave a star.
+
 ### Become a tester
 
 Do you have a watch that uses an unsupported face format? Becoming a tester will help me add support for it. Open an issue or contact me on Discord (**@itzzzneoo**).
 
-Testers run experimental software, which may not work correctly and **can brick your watch**. I am not responsible for anything that may happen.
+Testers use experimental software, which may not work correctly and **can brick your watch**. I am not responsible for anything that may happen.
 
 ## 📄 License
 
