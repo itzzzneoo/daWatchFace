@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6" alt="Platform: Windows 10 | 11">
-  <img src="https://img.shields.io/badge/Rust-1.85%2B-orange?logo=rust" alt="Rust 1.96+">
+  <img src="https://img.shields.io/badge/Rust-1.96%2B-orange?logo=rust" alt="Rust 1.96+">
   <img src="https://img.shields.io/badge/license-GPLv3-blue" alt="License: GPLv3">
 </p>
 
