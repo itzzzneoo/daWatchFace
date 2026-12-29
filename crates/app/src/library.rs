@@ -1,9 +1,11 @@
 //! Library screen: project cards with cached thumbnails, inline rename,
-//! duplicate/delete, the New project dialog, About tab and recovery for
-//! damaged project folders.
+//! duplicate/delete, the New project dialog, Watch format tab, About tab and
+//! recovery for damaged project folders.
 
 use std::collections::HashMap;
+use std::path::PathBuf;
 
+use dawatchface_core::format_id::{Consensus, SUPPORTED_CANVAS, StoreParams};
 use dawatchface_core::project::Compatibility;
 use dawatchface_core::store::ProjectSummary;
 use dawatchface_core::{THUMB_H, THUMB_W};
@@ -17,7 +19,9 @@ use crate::WatchFaceApp;
 use crate::platform;
 use crate::state::{
     CachedThumb, CorruptInfo, DeleteTarget, InlineRename, LibraryTab, NewProjectDraft, Screen,
+    WatchFormatState,
 };
+use crate::store_check::{CheckOutcome, CheckRequest, format_bytes};
 use crate::theme::{self, BtnKind, Icon, Weight};
 
 const CARD_W: f32 = 204.0;
@@ -184,7 +188,7 @@ impl WatchFaceApp {
             actions.push(LibAction::NewProject);
         }
 
-        // Left navigation: Projects / About.
+        // Left navigation: Projects / Watch format / About.
         let nav = egui::Panel::left("library_nav")
             .exact_size(200.0)
             .resizable(false)
@@ -205,6 +209,16 @@ impl WatchFaceApp {
                 .clicked()
                 {
                     actions.push(LibAction::Tab(LibraryTab::Projects));
+                }
+                if nav_tab(
+                    ui,
+                    Icon::Watch,
+                    "Watch format",
+                    self.library.tab == LibraryTab::WatchFormat,
+                )
+                .clicked()
+                {
+                    actions.push(LibAction::Tab(LibraryTab::WatchFormat));
                 }
                 if nav_tab(
                     ui,
@@ -236,6 +250,7 @@ impl WatchFaceApp {
             )
             .show(ui, |ui| match self.library.tab {
                 LibraryTab::Projects => self.show_projects_tab(ui, &ctx, &mut actions),
+                LibraryTab::WatchFormat => self.show_watch_format_tab(ui),
                 LibraryTab::About => show_about_tab(ui),
             });
 
@@ -715,6 +730,32 @@ impl WatchFaceApp {
             }
         }
     }
+
+    fn show_watch_format_tab(&mut self, ui: &mut Ui) {
+        let mut start: Option<(u64, StoreParams)> = None;
+        let mut reveal: Option<PathBuf> = None;
+        {
+            let wf = &mut self.library.watch_format;
+            ScrollArea::vertical()
+                .auto_shrink([false, false])
+                .show(ui, |ui| {
+                    ui.allocate_ui_with_layout(
+                        Vec2::new(ui.available_width().min(900.0), 0.0),
+                        Layout::top_down(Align::LEFT),
+                        |ui| {
+                            watch_format_content(ui, wf, &mut start, &mut reveal);
+                        },
+                    );
+                });
+        }
+        if let Some((generation, params)) = start {
+            self.store_check_worker
+                .submit(CheckRequest { generation, params });
+        }
+        if let Some(path) = reveal {
+            platform::reveal_in_folder(&path);
+        }
+    }
 }
 
 /// Sidebar tab row for the Library navigation.
@@ -774,6 +815,464 @@ fn nav_tab(ui: &mut Ui, icon: Icon, label: &str, selected: bool) -> egui::Respon
         ui.ctx().set_cursor_icon(CursorIcon::PointingHand);
     }
     resp
+}
+
+/// Watch format tab: store inputs, the download/check trigger and results.
+fn watch_format_content(
+    ui: &mut Ui,
+    wf: &mut WatchFormatState,
+    start: &mut Option<(u64, StoreParams)>,
+    reveal: &mut Option<PathBuf>,
+) {
+    theme::heading(ui, "Watch format");
+    ui.add_space(4.0);
+    theme::note(
+        ui,
+        "Enter the watch values from daWatch → About → watch info. daWatchFace downloads 5 random watch faces for your watch from the MoYoung store into a temporary folder, checks each file and reports the detected format and whether this app can build it.",
+    );
+    ui.add_space(14.0);
+
+    egui::Frame::new()
+        .fill(theme::CARD)
+        .stroke(Stroke::new(1.0, theme::BORDER))
+        .corner_radius(CornerRadius::same(12))
+        .inner_margin(Margin::same(18))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            theme::subheading(ui, "Watch values from daWatch");
+            ui.add_space(12.0);
+
+            let field_w = ((ui.available_width() - 20.0) / 2.0).clamp(180.0, 420.0);
+            let editable = !wf.running;
+            egui::Grid::new("watch_format_inputs")
+                .num_columns(2)
+                .spacing(Vec2::new(20.0, 10.0))
+                .show(ui, |ui| {
+                    param_field(
+                        ui,
+                        "Face templates (tpls)",
+                        &mut wf.inputs.tpls,
+                        field_w,
+                        editable,
+                    );
+                    param_field(
+                        ui,
+                        "Firmware version (fv)",
+                        &mut wf.inputs.fv,
+                        field_w,
+                        editable,
+                    );
+                    ui.end_row();
+                    param_field(
+                        ui,
+                        "Store API version (api_ver)",
+                        &mut wf.inputs.api_ver,
+                        field_w,
+                        editable,
+                    );
+                    param_field(
+                        ui,
+                        "Feature version (func_ver)",
+                        &mut wf.inputs.func_ver,
+                        field_w,
+                        editable,
+                    );
+                    ui.end_row();
+                    param_field(
+                        ui,
+                        "Max face size in bytes (max_size)",
+                        &mut wf.inputs.max_size,
+                        field_w,
+                        editable,
+                    );
+                    ui.end_row();
+                });
+
+            if let Some(err) = &wf.input_error {
+                ui.add_space(4.0);
+                ui.add(
+                    egui::Label::new(
+                        RichText::new(err)
+                            .font(theme::font_w(12.5, Weight::Medium))
+                            .color(theme::DANGER),
+                    )
+                    .wrap(),
+                );
+            }
+
+            ui.add_space(12.0);
+            ui.horizontal(|ui| {
+                let label = if wf.running {
+                    "Checking…"
+                } else {
+                    "Download 5 faces & check"
+                };
+                if theme::button_sized_enabled(
+                    ui,
+                    Vec2::new(250.0, 34.0),
+                    Some(Icon::Watch),
+                    label,
+                    BtnKind::Primary,
+                    !wf.running,
+                )
+                .clicked()
+                {
+                    match wf.inputs.validate() {
+                        Ok(()) => {
+                            wf.input_error = None;
+                            wf.result = None;
+                            wf.running = true;
+                            wf.generation = wf.generation.wrapping_add(1);
+                            wf.progress = "Starting…".to_string();
+                            *start = Some((wf.generation, wf.inputs.clone()));
+                        }
+                        Err(err) => wf.input_error = Some(err),
+                    }
+                }
+                if wf.running {
+                    ui.add(egui::Spinner::new().size(14.0).color(theme::MUTED));
+                    ui.add(
+                        egui::Label::new(
+                            RichText::new(&wf.progress)
+                                .font(theme::font(12.5))
+                                .color(theme::MUTED),
+                        )
+                        .wrap(),
+                    );
+                }
+            });
+        });
+
+    if let Some(outcome) = &wf.result {
+        ui.add_space(16.0);
+        watch_format_result(ui, outcome, reveal);
+    }
+}
+
+fn param_field(ui: &mut Ui, label: &str, value: &mut String, width: f32, enabled: bool) {
+    ui.allocate_ui_with_layout(Vec2::new(width, 0.0), Layout::top_down(Align::LEFT), |ui| {
+        ui.set_width(width);
+        theme::caption(ui, label);
+        ui.add_space(2.0);
+        ui.add_enabled(
+            enabled,
+            TextEdit::singleline(value)
+                .id(Id::unique(("watch_format", label)))
+                .desired_width(width)
+                .char_limit(120)
+                .margin(Margin::symmetric(10, 8)),
+        );
+    });
+}
+
+fn watch_format_result(ui: &mut Ui, outcome: &CheckOutcome, reveal: &mut Option<PathBuf>) {
+    match outcome {
+        CheckOutcome::Failed { error } => {
+            result_banner(
+                ui,
+                Icon::Warning,
+                theme::DANGER,
+                theme::DANGER_SOFT,
+                "Could not check the store",
+                error,
+            );
+        }
+        CheckOutcome::Finished {
+            folder,
+            pool_size,
+            samples,
+            failures,
+            consensus,
+        } => {
+            match consensus {
+                Consensus::Empty => {
+                    let detail = if failures.is_empty() {
+                        "No watch faces were returned for these values.".to_string()
+                    } else {
+                        "None of the selected watch faces could be downloaded. See the errors below."
+                            .to_string()
+                    };
+                    result_banner(
+                        ui,
+                        Icon::Warning,
+                        theme::DANGER,
+                        theme::DANGER_SOFT,
+                        "No faces to check",
+                        &detail,
+                    );
+                }
+                Consensus::Agree {
+                    format,
+                    canvas,
+                    supported,
+                    reason,
+                    size_mismatches,
+                } => {
+                    let n = samples.len();
+                    let face_noun = if n == 1 { "face" } else { "faces" };
+                    let canvas_text = canvas
+                        .map(|c| format!(" at {}", c.label()))
+                        .unwrap_or_default();
+                    if *supported {
+                        let mut detail = format!(
+                            "All {n} downloaded {face_noun} use {}{canvas_text}. daWatchFace builds {} only, so this watch's format is supported.",
+                            format.label(),
+                            SUPPORTED_CANVAS.label()
+                        );
+                        if *size_mismatches > 0 {
+                            detail.push_str(&format!(
+                                " Note: {size_mismatches} file(s) did not match the size listed by the store."
+                            ));
+                        }
+                        if !failures.is_empty() {
+                            detail.push_str(&format!(
+                                " {} selected face(s) could not be downloaded and were skipped.",
+                                failures.len()
+                            ));
+                        }
+                        result_banner(
+                            ui,
+                            Icon::Check,
+                            theme::ACCENT,
+                            theme::ACCENT_SOFT,
+                            "Supported by daWatchFace",
+                            &detail,
+                        );
+                    } else {
+                        let reason_text = reason.clone().unwrap_or_else(|| {
+                            format!("{} is not supported by daWatchFace.", format.label())
+                        });
+                        let mut detail =
+                            format!("All {n} downloaded {face_noun} agree: {reason_text}");
+                        if *size_mismatches > 0 {
+                            detail.push_str(&format!(
+                                " Note: {size_mismatches} file(s) did not match the size listed by the store."
+                            ));
+                        }
+                        if !failures.is_empty() {
+                            detail.push_str(&format!(
+                                " {} selected face(s) could not be downloaded and were skipped.",
+                                failures.len()
+                            ));
+                        }
+                        result_banner(
+                            ui,
+                            Icon::Warning,
+                            theme::WARN,
+                            theme::WARN_SOFT,
+                            "Not supported by daWatchFace",
+                            &detail,
+                        );
+                    }
+                }
+                Consensus::Disagree {
+                    groups,
+                    size_mismatches,
+                } => {
+                    let listed = groups
+                        .iter()
+                        .map(|g| g.describe())
+                        .collect::<Vec<_>>()
+                        .join("; ");
+                    let mut detail = format!(
+                        "The downloaded faces do not all use the same format ({listed}). daWatchFace needs a consistent format to report whether it is supported."
+                    );
+                    if *size_mismatches > 0 {
+                        detail.push_str(&format!(
+                            " Note: {size_mismatches} file(s) did not match the size listed by the store."
+                        ));
+                    }
+                    if !failures.is_empty() {
+                        detail.push_str(&format!(
+                            " {} selected face(s) could not be downloaded and were skipped.",
+                            failures.len()
+                        ));
+                    }
+                    result_banner(
+                        ui,
+                        Icon::Warning,
+                        theme::WARN,
+                        theme::WARN_SOFT,
+                        "Faces do not agree",
+                        &detail,
+                    );
+                }
+            }
+
+            ui.add_space(10.0);
+            ui.horizontal_wrapped(|ui| {
+                let _ = theme::icon_widget(ui, Icon::Folder, 15.0, theme::MUTED);
+                ui.add(
+                    egui::Label::new(
+                        RichText::new(format!(
+                            "{pool_size} face(s) in the store · saved to {}",
+                            folder.display()
+                        ))
+                        .font(theme::font(12.5))
+                        .color(theme::MUTED),
+                    )
+                    .wrap(),
+                );
+            });
+            ui.add_space(6.0);
+            if theme::button(ui, Some(Icon::Folder), "Show in folder", BtnKind::Secondary).clicked()
+            {
+                *reveal = Some(folder.clone());
+            }
+
+            if !samples.is_empty() {
+                ui.add_space(14.0);
+                theme::caption(ui, &format!("Downloaded faces ({})", samples.len()));
+                ui.add_space(4.0);
+                egui::Frame::new()
+                    .fill(theme::CARD)
+                    .stroke(Stroke::new(1.0, theme::BORDER))
+                    .corner_radius(CornerRadius::same(12))
+                    .inner_margin(Margin::same(14))
+                    .show(ui, |ui| {
+                        ui.set_width(ui.available_width());
+                        for (index, sample) in samples.iter().enumerate() {
+                            if index > 0 {
+                                ui.add_space(8.0);
+                                ui.separator();
+                                ui.add_space(8.0);
+                            }
+                            sample_row(ui, sample);
+                        }
+                    });
+            }
+
+            if !failures.is_empty() {
+                ui.add_space(14.0);
+                theme::caption(ui, &format!("Could not download ({})", failures.len()));
+                ui.add_space(4.0);
+                egui::Frame::new()
+                    .fill(theme::CARD)
+                    .stroke(Stroke::new(1.0, theme::BORDER))
+                    .corner_radius(CornerRadius::same(12))
+                    .inner_margin(Margin::same(14))
+                    .show(ui, |ui| {
+                        ui.set_width(ui.available_width());
+                        for (index, failure) in failures.iter().enumerate() {
+                            if index > 0 {
+                                ui.add_space(6.0);
+                            }
+                            let name = failure.name.trim();
+                            let who = if name.is_empty() {
+                                format!("Face #{}", failure.id)
+                            } else {
+                                format!("{name} (#{})", failure.id)
+                            };
+                            ui.add(
+                                egui::Label::new(
+                                    RichText::new(format!("{who}: {}", failure.error))
+                                        .font(theme::font(12.0))
+                                        .color(theme::DANGER),
+                                )
+                                .wrap(),
+                            );
+                        }
+                    });
+            }
+        }
+    }
+}
+
+fn result_banner(ui: &mut Ui, icon: Icon, fg: Color32, bg: Color32, title: &str, detail: &str) {
+    let border = Color32::from_rgba_unmultiplied(fg.r(), fg.g(), fg.b(), 90);
+    egui::Frame::new()
+        .fill(bg)
+        .stroke(Stroke::new(1.0, border))
+        .corner_radius(CornerRadius::same(12))
+        .inner_margin(Margin::same(16))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.horizontal(|ui| {
+                let (icon_rect, _) = ui.allocate_exact_size(Vec2::splat(22.0), Sense::hover());
+                theme::paint_icon(ui.painter(), icon_rect, icon, fg);
+                ui.add_space(4.0);
+                ui.vertical(|ui| {
+                    ui.add(
+                        egui::Label::new(
+                            RichText::new(title)
+                                .font(theme::font_w(16.0, Weight::Bold))
+                                .color(fg),
+                        )
+                        .wrap(),
+                    );
+                    ui.add_space(2.0);
+                    ui.add(
+                        egui::Label::new(
+                            RichText::new(detail)
+                                .font(theme::font(13.0))
+                                .color(theme::TEXT),
+                        )
+                        .wrap(),
+                    );
+                });
+            });
+        });
+}
+
+fn sample_row(ui: &mut Ui, sample: &dawatchface_core::format_id::SampleObservation) {
+    let detected = &sample.detected;
+    ui.horizontal_wrapped(|ui| {
+        ui.add(egui::Label::new(
+            RichText::new(&sample.file_name)
+                .font(theme::font_w(13.0, Weight::Medium))
+                .color(theme::TEXT),
+        ));
+        if detected.is_supported() {
+            let _ = theme::badge(ui, "Supported", theme::ACCENT, theme::ACCENT_SOFT);
+        } else if !detected.anomalies.is_empty() {
+            let _ = theme::badge(ui, "Malformed", theme::DANGER, theme::DANGER_SOFT);
+        } else {
+            let _ = theme::badge(ui, "Not supported", theme::WARN, theme::WARN_SOFT);
+        }
+    });
+    let name = if sample.name.trim().is_empty() {
+        "(no name)"
+    } else {
+        sample.name.trim()
+    };
+    let canvas = detected
+        .canvas
+        .map(|c| c.label())
+        .unwrap_or_else(|| "unknown".to_string());
+    let size_text = match sample.listed_size {
+        Some(listed) if listed == sample.actual_size => {
+            format!("{} (matches listed size)", format_bytes(sample.actual_size))
+        }
+        Some(listed) => format!(
+            "{} (store listed {})",
+            format_bytes(sample.actual_size),
+            format_bytes(listed)
+        ),
+        None => format_bytes(sample.actual_size),
+    };
+    ui.add(
+        egui::Label::new(
+            RichText::new(format!(
+                "ID {} · {name} · magic {} · {} · canvas {canvas} · {size_text}",
+                sample.id,
+                detected.magic_hex(),
+                detected.format.label()
+            ))
+            .font(theme::font(12.0))
+            .color(theme::MUTED),
+        )
+        .wrap(),
+    );
+    if let Some(reason) = detected.unsupported_reason() {
+        ui.add(
+            egui::Label::new(
+                RichText::new(reason)
+                    .font(theme::font(12.0))
+                    .color(theme::FAINT),
+            )
+            .wrap(),
+        );
+    }
 }
 
 /// The About tab: app mark, name, version, description and credit, centred

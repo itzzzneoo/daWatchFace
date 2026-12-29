@@ -12,6 +12,7 @@ mod library;
 mod platform;
 mod sidebar;
 mod state;
+mod store_check;
 mod theme;
 mod worker;
 
@@ -26,6 +27,7 @@ use eframe::egui::{
 };
 
 use crate::state::*;
+use crate::store_check::{CheckEvent, StoreCheckWorker};
 use crate::theme::{BtnKind, Icon, Weight};
 use crate::worker::{AutoFitWorker, ComputeRequest, ComputeWorker};
 
@@ -40,6 +42,7 @@ pub struct WatchFaceApp {
     pub next_toast_id: u64,
     pub compute_worker: ComputeWorker,
     pub autofit_worker: AutoFitWorker,
+    pub store_check_worker: StoreCheckWorker,
     pub was_focused: bool,
 }
 
@@ -122,6 +125,7 @@ impl WatchFaceApp {
             next_toast_id: 1,
             compute_worker: ComputeWorker::spawn(cc.egui_ctx.clone()),
             autofit_worker: AutoFitWorker::spawn(cc.egui_ctx.clone()),
+            store_check_worker: StoreCheckWorker::spawn(cc.egui_ctx.clone()),
             was_focused: true,
         };
         app.refresh_library(&cc.egui_ctx);
@@ -659,6 +663,31 @@ impl WatchFaceApp {
         }
         if let Some(action) = rerun {
             self.run_action(ctx, action);
+        }
+
+        // Watch format store-check events.
+        while let Some(event) = self.store_check_worker.try_recv() {
+            let wf = &mut self.library.watch_format;
+            match event {
+                CheckEvent::Progress {
+                    generation,
+                    message,
+                } => {
+                    if wf.running && generation == wf.generation {
+                        wf.progress = message;
+                    }
+                }
+                CheckEvent::Done {
+                    generation,
+                    outcome,
+                } => {
+                    if generation == wf.generation {
+                        wf.running = false;
+                        wf.progress.clear();
+                        wf.result = Some(outcome);
+                    }
+                }
+            }
         }
 
         // Expire success/info toasts.

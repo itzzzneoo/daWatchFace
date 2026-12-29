@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 use chrono::{DateTime, Local};
 use dawatchface_core::error::Issue;
 use dawatchface_core::face::FaceComputation;
+use dawatchface_core::format_id::StoreParams;
 use dawatchface_core::project::Project;
 use dawatchface_core::store::ProjectSummary;
 use dawatchface_core::text::FontStore;
@@ -15,6 +16,7 @@ use eframe::egui::{Pos2, TextureHandle, Vec2};
 use image::RgbaImage;
 
 use crate::history::UndoStack;
+use crate::store_check::CheckOutcome;
 
 // ---------------------------------------------------------------------------
 // Screens and toasts
@@ -81,7 +83,20 @@ impl Toast {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum LibraryTab {
     Projects,
+    WatchFormat,
     About,
+}
+
+/// State of the Watch format tab: store inputs, run progress and last result.
+#[derive(Default)]
+pub struct WatchFormatState {
+    pub inputs: StoreParams,
+    pub running: bool,
+    pub progress: String,
+    pub generation: u64,
+    /// Client-side validation message for the inputs.
+    pub input_error: Option<String>,
+    pub result: Option<CheckOutcome>,
 }
 
 pub struct CachedThumb {
@@ -120,6 +135,7 @@ pub struct LibraryState {
     pub projects: Vec<ProjectSummary>,
     pub thumbs: HashMap<String, CachedThumb>,
     pub tab: LibraryTab,
+    pub watch_format: WatchFormatState,
     pub new_project: Option<NewProjectDraft>,
     pub renaming: Option<InlineRename>,
     pub delete_target: Option<DeleteTarget>,
@@ -132,6 +148,7 @@ impl Default for LibraryState {
             projects: Vec::new(),
             thumbs: HashMap::new(),
             tab: LibraryTab::Projects,
+            watch_format: WatchFormatState::default(),
             new_project: None,
             renaming: None,
             delete_target: None,

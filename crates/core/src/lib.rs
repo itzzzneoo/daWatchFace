@@ -7,6 +7,7 @@
 pub mod background;
 pub mod error;
 pub mod face;
+pub mod format_id;
 pub mod fsutil;
 pub mod image_blob;
 pub mod layout;

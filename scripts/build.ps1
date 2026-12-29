@@ -34,7 +34,7 @@ if (-not $SkipTests) {
 Invoke-Step 'Release build (app)' @('build', '--release', '-p', 'dawatchface-app')
 Invoke-Step 'Release build (cli)' @('build', '--release', '-p', 'dawatchface-cli')
 
-$version = '1.0.0'
+$version = '1.1.0'
 $dist = Join-Path $root "dist\daWatchFace-$version"
 if (Test-Path $dist) { Remove-Item -Recurse -Force $dist }
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
