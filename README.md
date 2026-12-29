@@ -33,17 +33,18 @@
 
 <table align="center">
   <tr>
-    <td align="center"><img src="assets/screenshots/screenshot1.png" alt="daWatchFace screenshot 1" width="260"></td>
-    <td align="center"><img src="assets/screenshots/screenshot2.png" alt="daWatchFace screenshot 2" width="260"></td>
-    <td align="center"><img src="assets/screenshots/screenshot3.png" alt="daWatchFace screenshot 3" width="260"></td>
+    <td align="center" colspan="2"><img src="assets/screenshots/screenshot1.png" alt="daWatchFace screenshot 1" width="260"></td>
+    <td align="center" colspan="2"><img src="assets/screenshots/screenshot2.png" alt="daWatchFace screenshot 2" width="260"></td>
+    <td align="center" colspan="2"><img src="assets/screenshots/screenshot3.png" alt="daWatchFace screenshot 3" width="260"></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/screenshots/screenshot4.png" alt="daWatchFace screenshot 4" width="260"></td>
-    <td align="center"><img src="assets/screenshots/screenshot5.png" alt="daWatchFace screenshot 5" width="260"></td>
-    <td align="center"><img src="assets/screenshots/screenshot6.png" alt="daWatchFace screenshot 6" width="260"></td>
+    <td align="center" colspan="2"><img src="assets/screenshots/screenshot4.png" alt="daWatchFace screenshot 4" width="260"></td>
+    <td align="center" colspan="2"><img src="assets/screenshots/screenshot5.png" alt="daWatchFace screenshot 5" width="260"></td>
+    <td align="center" colspan="2"><img src="assets/screenshots/screenshot6.png" alt="daWatchFace screenshot 6" width="260"></td>
   </tr>
   <tr>
     <td align="center" colspan="3"><img src="assets/screenshots/screenshot7.png" alt="daWatchFace screenshot 7" width="260"></td>
+    <td align="center" colspan="3"><img src="assets/screenshots/screenshot8.png" alt="daWatchFace screenshot 8" width="260"></td>
   </tr>
 </table>
 
@@ -59,7 +60,7 @@
 | Project saving                                       | ✅ Supported    |
 | Other elements (date, steps, weather, battery, etc.) | 🗓️ Planned     |
 | Uploading to the watch                               | 🔜 Coming soon |
-| Identifying watch face format used by your watch     | 🔜 Coming soon |
+| Identifying watch face format used by your watch     | ✅ Supported    |
 
 ### Watch face formats
 
@@ -106,7 +107,7 @@ Projects and settings are stored in `%APPDATA%\daWatchFace`.
 ### Requirements
 
 - Windows 10 or 11
-- A stable Rust toolchain, **1.85 or newer** (edition 2024)
+- A stable Rust toolchain, **1.96 or newer** (edition 2024)
 
 ### Build and run
 

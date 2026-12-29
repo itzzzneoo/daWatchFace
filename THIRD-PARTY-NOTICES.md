@@ -1,13 +1,13 @@
-# Third-party notices for daWatchFace 1.0.0
+# Third-party notices for daWatchFace 1.1.0
 
-This file is the consolidated third-party notice file for daWatchFace 1.0.0.
+This file is the consolidated third-party notice file for daWatchFace 1.1.0.
 It ships with the source tree, is copied next to the release executables by
 `scripts/build.ps1`, and is the single notice file referenced by `README.md`.
 
 It covers:
 
 - the fonts bundled or embedded by the application;
-- all 479 external registry packages recorded in `Cargo.lock` (the four
+- all 503 external registry packages recorded in `Cargo.lock` (the four
   first-party `dawatchface-*` workspace crates are not third-party works);
 - additional third-party notices supplied with dependency sources, reproduced
   verbatim in the Additional third-party notices section;
@@ -83,7 +83,7 @@ executables, and remain the user's responsibility to license.
 
 ## Rust crates
 
-The table lists all 479 external crates from `Cargo.lock`, including
+The table lists all 503 external crates from `Cargo.lock`, including
 test-only and other-platform crates. "Elected" is the GPLv3-compatible
 licence chosen from the package's declared SPDX expression; full licence
 texts are in Appendix A. Copyright and author notices are taken from each
@@ -136,6 +136,8 @@ the next section.
 | [`atspi-common` 0.13.0](https://github.com/odilia-app/atspi) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2022 Tait Hoyem &lt;tait@tait.tech&gt; | - |
 | [`atspi-proxies` 0.13.0](https://github.com/odilia-app/atspi) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2022 Tait Hoyem &lt;tait@tait.tech&gt; | - |
 | [`autocfg` 1.5.2](https://github.com/cuviper/autocfg) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2018 Josh Stone<br>Authors: Josh Stone &lt;cuviper@gmail.com&gt; | - |
+| [`base64` 0.23.1](https://github.com/marshallpierce/rust-base64) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2025 Alice Maz, Marshall Pierce<br>Authors: Marshall Pierce &lt;marshall@mpierce.org&gt; | - |
+| [`base64ct` 1.8.3](https://github.com/RustCrypto/formats) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2014 Steve "Sc00bz" Thomas (steve at tobtu dot com); Copyright (c) 2021-2025 The RustCrypto Project Developers<br>Authors: RustCrypto Developers | - |
 | [`bit-set` 0.10.0](https://github.com/contain-rs/bit-set) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2026 The Rust Project Developers<br>Authors: Alexis Beingessner &lt;a.beingessner@gmail.com&gt; | - |
 | [`bit-set` 0.11.1](https://github.com/contain-rs/bit-vec) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2023 The Rust Project Developers<br>Authors: Alexis Beingessner &lt;a.beingessner@gmail.com&gt; | - |
 | [`bit-vec` 0.10.2](https://github.com/contain-rs/bit-vec) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2023 The Rust Project Developers<br>Authors: Alexis Beingessner &lt;a.beingessner@gmail.com&gt; | - |
@@ -169,6 +171,7 @@ the next section.
 | [`colorchoice` 1.0.6](https://github.com/rust-cli/anstyle.git) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) Individual contributors | - |
 | [`concurrent-queue` 2.5.0](https://github.com/smol-rs/concurrent-queue) | MIT<br>declared: `Apache-2.0 OR MIT` | Authors: Stjepan Glavina &lt;stjepang@gmail.com&gt;; Taiki Endo &lt;te316e89@gmail.com&gt;; John Nunley &lt;dev@notgull.net&gt; | - |
 | [`const-oid` 0.10.3](https://github.com/RustCrypto/formats) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2020-2026 The RustCrypto Project Developers<br>Authors: RustCrypto Developers | - |
+| [`core-foundation` 0.10.1](https://github.com/servo/core-foundation-rs) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2012-2013 Mozilla Foundation<br>Authors: The Servo Project Developers | - |
 | [`core-foundation` 0.9.4](https://github.com/servo/core-foundation-rs) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2012-2013 Mozilla Foundation<br>Authors: The Servo Project Developers | - |
 | [`core-foundation-sys` 0.8.7](https://github.com/servo/core-foundation-rs) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2012-2013 Mozilla Foundation<br>Authors: The Servo Project Developers | - |
 | [`core-graphics` 0.23.2](https://github.com/servo/core-foundation-rs) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2012-2013 Mozilla Foundation<br>Authors: The Servo Project Developers | N8 |
@@ -180,6 +183,7 @@ the next section.
 | [`crunchy` 0.2.4](https://github.com/eira-fransham/crunchy) | MIT | Copyright: Copyright 2017-2023 Eira Fransham.<br>Authors: Eira Fransham &lt;jackefransham@gmail.com&gt; | - |
 | [`crypto-common` 0.2.2](https://github.com/RustCrypto/traits) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2021-2026 RustCrypto Developers<br>Authors: RustCrypto Developers | - |
 | [`cursor-icon` 1.2.0](https://github.com/rust-windowing/cursor-icon) | MIT<br>declared: `MIT OR Apache-2.0 OR Zlib` | Copyright: Copyright (c) 2023 Kirill Chibisov<br>Authors: Kirill Chibisov &lt;contact@kchibisov.com&gt; | - |
+| [`der` 0.8.3](https://github.com/RustCrypto/formats) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2020-2026 The RustCrypto Project Developers<br>Authors: RustCrypto Developers | - |
 | [`digest` 0.11.3](https://github.com/RustCrypto/traits) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2017-2025 RustCrypto Developers; Copyright (c) 2017 Artyom Pavlov<br>Authors: RustCrypto Developers | - |
 | [`directories` 6.0.0](https://github.com/soc/directories-rs) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2018 directories-rs contributors<br>Authors: Simon Ochsenreither &lt;simon@ochsenreither.de&gt; | - |
 | [`dirs-sys` 0.5.0](https://github.com/dirs-dev/dirs-sys-rs) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2018-2019 dirs-rs contributors<br>Authors: Simon Ochsenreither &lt;simon@ochsenreither.de&gt; | - |
@@ -225,8 +229,10 @@ the next section.
 | [`foldhash` 0.2.0](https://github.com/orlp/foldhash) | Zlib | Copyright: Copyright (c) 2024 Orson Peters<br>Authors: Orson Peters &lt;orsonpeters@gmail.com&gt; | - |
 | [`font-types` 0.12.7](https://github.com/googlefonts/fontations) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2019 Fontations Developers | - |
 | [`fontique` 0.13.0](https://github.com/linebender/parley) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright 2024 the Parley Authors | - |
+| [`foreign-types` 0.3.2](https://github.com/sfackler/foreign-types) | MIT<br>declared: `MIT/Apache-2.0` | Copyright: Copyright (c) 2017 The foreign-types Developers<br>Authors: Steven Fackler &lt;sfackler@gmail.com&gt; | - |
 | [`foreign-types` 0.5.0](https://github.com/sfackler/foreign-types) | MIT<br>declared: `MIT/Apache-2.0` | Copyright: Copyright (c) 2017 The foreign-types Developers<br>Authors: Steven Fackler &lt;sfackler@gmail.com&gt; | - |
 | [`foreign-types-macros` 0.2.4](https://github.com/sfackler/foreign-types) | MIT<br>declared: `MIT/Apache-2.0` | Copyright: Copyright (c) 2017 The foreign-types Developers<br>Authors: Steven Fackler &lt;sfackler@gmail.com&gt; | - |
+| [`foreign-types-shared` 0.1.1](https://github.com/sfackler/foreign-types) | MIT<br>declared: `MIT/Apache-2.0` | Copyright: Copyright (c) 2017 The foreign-types Developers<br>Authors: Steven Fackler &lt;sfackler@gmail.com&gt; | - |
 | [`foreign-types-shared` 0.3.1](https://github.com/sfackler/foreign-types) | MIT<br>declared: `MIT/Apache-2.0` | Copyright: Copyright (c) 2017 The foreign-types Developers<br>Authors: Steven Fackler &lt;sfackler@gmail.com&gt; | - |
 | [`form_urlencoded` 1.2.3](https://github.com/servo/rust-url) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2013-2016 The rust-url developers<br>Authors: The rust-url developers | - |
 | [`futures-core` 0.3.34](https://github.com/rust-lang/futures-rs) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2016 Alex Crichton; Copyright (c) 2017 The Tokio Authors | - |
@@ -254,6 +260,8 @@ the next section.
 | [`hashbrown` 0.17.2](https://github.com/rust-lang/hashbrown) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2016 Amanieu d'Antras | - |
 | [`hermit-abi` 0.5.3](https://github.com/hermit-os/hermit-rs) | MIT<br>declared: `MIT OR Apache-2.0` | Authors and contributors of the package (not separately declared in its packaged files). | - |
 | [`hex` 0.4.3](https://github.com/KokaKiwi/rust-hex) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2013-2014 The Rust Project Developers.; Copyright (c) 2015-2020 The rust-hex Developers<br>Authors: KokaKiwi &lt;kokakiwi@kokakiwi.net&gt; | - |
+| [`http` 1.6.0](https://github.com/hyperium/http) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright 2017 http-rs authors; Copyright (c) 2017 http-rs authors<br>Authors: Alex Crichton &lt;alex@alexcrichton.com&gt;; Carl Lerche &lt;me@carllerche.com&gt;; Sean McArthur &lt;sean@seanmonstar.com&gt; | - |
+| [`httparse` 1.10.1](https://github.com/seanmonstar/httparse) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2015-2025 Sean McArthur<br>Authors: Sean McArthur &lt;sean@seanmonstar.com&gt; | - |
 | [`hybrid-array` 0.4.16](https://github.com/RustCrypto/hybrid-array) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2022-2026 The RustCrypto Project Developers<br>Authors: RustCrypto Developers | - |
 | [`iana-time-zone` 0.1.65](https://github.com/strawlab/iana-time-zone) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2020 Andrew D. Straw<br>Authors: Andrew Straw &lt;strawman@astraw.com&gt;; Ren├⌐ Kijewski &lt;rene.kijewski@fu-berlin.de&gt;; Ryan Lopopolo &lt;rjl@hyperbo.la&gt; | - |
 | [`iana-time-zone-haiku` 0.1.2](https://github.com/strawlab/iana-time-zone) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2020 Andrew D. Straw<br>Authors: Ren├⌐ Kijewski &lt;crates.io@k6i.de&gt; | - |
@@ -304,6 +312,7 @@ the next section.
 | [`moxcms` 0.8.2](https://github.com/awxkee/moxcms.git) | Apache-2.0<br>declared: `BSD-3-Clause OR Apache-2.0` | Copyright: Copyright (c) Radzivon Bartoshyk. All rights reserved.<br>Authors: Radzivon Bartoshyk | - |
 | [`naga` 30.0.2](https://github.com/gfx-rs/wgpu) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2025 The gfx-rs developers<br>Authors: gfx-rs developers | - |
 | [`naga-types` 30.0.2](https://github.com/gfx-rs/wgpu) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2025 The gfx-rs developers<br>Authors: gfx-rs developers | - |
+| [`native-tls` 0.2.18](https://github.com/rust-native-tls/rust-native-tls) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2016 The rust-native-tls Developers<br>Authors: Steven Fackler &lt;sfackler@gmail.com&gt; | - |
 | [`ndk` 0.9.0](https://github.com/rust-mobile/ndk) | MIT<br>declared: `MIT OR Apache-2.0` | Authors: The Rust Mobile contributors | - |
 | [`ndk-context` 0.1.1](https://github.com/rust-windowing/android-ndk-rs) | MIT<br>declared: `MIT OR Apache-2.0` | Authors: The Rust Windowing contributors | - |
 | [`ndk-sys` 0.6.0+11769913](https://github.com/rust-mobile/ndk) | MIT<br>declared: `MIT OR Apache-2.0` | Authors: The Rust Windowing contributors | - |
@@ -342,6 +351,10 @@ the next section.
 | [`objc2-user-notifications` 0.2.2](https://github.com/madsmtm/objc2) | MIT | Authors and contributors of the package (not separately declared in its packaged files). | - |
 | [`once_cell` 1.21.4](https://github.com/matklad/once_cell) | MIT<br>declared: `MIT OR Apache-2.0` | Authors: Aleksey Kladov &lt;aleksey.kladov@gmail.com&gt; | - |
 | [`once_cell_polyfill` 1.70.2](https://github.com/polyfill-rs/once_cell_polyfill) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) Individual contributors | - |
+| [`openssl` 0.10.83](https://github.com/rust-openssl/rust-openssl) | Apache-2.0 | Copyright: Copyright 2011-2017 Google Inc<br>Authors: Steven Fackler &lt;sfackler@gmail.com&gt; | - |
+| [`openssl-macros` 0.1.2](https://github.com/rust-openssl/rust-openssl) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2022 Steven Fackler | - |
+| [`openssl-probe` 0.2.2](https://github.com/rustls/openssl-probe) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2014 Alex Crichton<br>Authors: Alex Crichton &lt;alex@alexcrichton.com&gt; | - |
+| [`openssl-sys` 0.9.119](https://github.com/rust-openssl/rust-openssl) | MIT | Copyright: Copyright (c) 2014 Alex Crichton<br>Authors: Alex Crichton &lt;alex@alexcrichton.com&gt;; Steven Fackler &lt;sfackler@gmail.com&gt; | - |
 | [`option-ext` 0.2.0](https://github.com/soc/option-ext.git) | MPL-2.0 | Authors: Simon Ochsenreither &lt;simon@ochsenreither.de&gt; | - |
 | [`orbclient` 0.3.55](https://gitlab.redox-os.org/redox-os/orbclient) | MIT | Copyright: Copyright (c) 2015-2019 Jeremy Soller<br>Authors: Jeremy Soller &lt;jackpot51@gmail.com&gt; | - |
 | [`ordered-float` 5.4.0](https://github.com/reem/rust-ordered-float) | MIT | Copyright: Copyright (c) 2015 Jonathan Reem<br>Authors: Jonathan Reem &lt;jonathan.reem@gmail.com&gt;; Matt Brubeck &lt;mbrubeck@limpet.net&gt; | - |
@@ -352,6 +365,7 @@ the next section.
 | [`parking_lot` 0.12.5](https://github.com/Amanieu/parking_lot) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2016 The Rust Project Developers<br>Authors: Amanieu d'Antras &lt;amanieu@gmail.com&gt; | - |
 | [`parking_lot_core` 0.9.12](https://github.com/Amanieu/parking_lot) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2016 The Rust Project Developers<br>Authors: Amanieu d'Antras &lt;amanieu@gmail.com&gt; | - |
 | [`parlance` 0.1.2](https://github.com/linebender/parley) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright 2020 the Parley Authors | - |
+| [`pem-rfc7468` 1.0.0](https://github.com/RustCrypto/formats) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2021-2025 The RustCrypto Project Developers<br>Authors: RustCrypto Developers | - |
 | [`peniko` 0.6.1](https://github.com/linebender/peniko) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2018 Raph Levien | - |
 | [`percent-encoding` 2.3.2](https://github.com/servo/rust-url) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2013-2025 The rust-url developers<br>Authors: The rust-url developers | - |
 | [`petgraph` 0.8.3](https://github.com/petgraph/petgraph) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2015<br>Authors: bluss; mitchmindtree | N14 |
@@ -407,11 +421,15 @@ the next section.
 | [`rustc_version` 0.4.1](https://github.com/djc/rustc-version-rs) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2016 The Rust Project Developers | - |
 | [`rustix` 0.38.44](https://github.com/bytecodealliance/rustix) | MIT<br>declared: `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` | Copyright: Copyrights in the `rustix` project are retained by their contributors.<br>Authors: Dan Gohman &lt;dev@sunfishcode.online&gt;; Jakub Konka &lt;kubkon@jakubkonka.com&gt; | N20 |
 | [`rustix` 1.1.7](https://github.com/bytecodealliance/rustix) | MIT<br>declared: `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` | Copyright: Copyrights in the `rustix` project are retained by their contributors.<br>Authors: Dan Gohman &lt;dev@sunfishcode.online&gt;; Jakub Konka &lt;kubkon@jakubkonka.com&gt; | N20 |
+| [`rustls-pki-types` 1.16.0](https://github.com/rustls/pki-types) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright 2023 Dirkjan Ochtman; Copyright (c) 2023 Dirkjan Ochtman &lt;dirkjan@ochtman.nl&gt; | - |
 | [`rustversion` 1.0.23](https://github.com/dtolnay/rustversion) | MIT<br>declared: `MIT OR Apache-2.0` | Authors: David Tolnay &lt;dtolnay@gmail.com&gt; | - |
 | [`rusty-fork` 0.3.1](https://github.com/altsysrq/rusty-fork) | MIT<br>declared: `MIT/Apache-2.0` | Copyright: Copyright (c) 2016 FullContact, Inc<br>Authors: Jason Lingle | - |
+| [`schannel` 0.1.31](https://github.com/steffengy/schannel-rs) | MIT | Copyright: Copyright (c) 2015 steffengy<br>Authors: Steven Fackler &lt;sfackler@gmail.com&gt;; Steffen Butzer &lt;steffen.butzer@outlook.com&gt; | - |
 | [`scoped-tls` 1.0.1](https://github.com/alexcrichton/scoped-tls) | MIT<br>declared: `MIT/Apache-2.0` | Copyright: Copyright (c) 2014 Alex Crichton<br>Authors: Alex Crichton &lt;alex@alexcrichton.com&gt; | - |
 | [`scopeguard` 1.2.0](https://github.com/bluss/scopeguard) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers<br>Authors: bluss | - |
 | [`sctk-adwaita` 0.10.1](https://github.com/PolyMeilex/sctk-adwaita) | MIT | Copyright: Copyright (c) 2022 Bartłomiej Maryńczak<br>Authors: Poly &lt;marynczak.bartlomiej@gmail.com&gt; | - |
+| [`security-framework` 3.7.0](https://github.com/kornelski/rust-security-framework) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2015 Steven Fackler<br>Authors: Steven Fackler &lt;sfackler@gmail.com&gt;; Kornel &lt;kornel@geekhood.net&gt; | - |
+| [`security-framework-sys` 2.17.0](https://github.com/kornelski/rust-security-framework) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2015 Steven Fackler<br>Authors: Steven Fackler &lt;sfackler@gmail.com&gt;; Kornel &lt;kornel@geekhood.net&gt; | - |
 | [`self_cell` 1.3.0](https://github.com/Voultapher/self_cell) | Apache-2.0<br>declared: `Apache-2.0 OR GPL-2.0-only` | Authors: Lukas Bergdoll &lt;lukas.bergdoll@gmail.com&gt; | - |
 | [`semver` 1.0.28](https://github.com/dtolnay/semver) | MIT<br>declared: `MIT OR Apache-2.0` | Authors: David Tolnay &lt;dtolnay@gmail.com&gt; | - |
 | [`send_wrapper` 0.6.0](https://github.com/thk1/send_wrapper) | MIT<br>declared: `MIT/Apache-2.0` | Authors: Thomas Keh | - |
@@ -472,11 +490,15 @@ the next section.
 | [`unicode-script` 0.5.9](https://github.com/unicode-rs/unicode-script) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2019 Manish Goregaokar<br>Authors: Manish Goregaokar &lt;manishsmail@gmail.com&gt; | - |
 | [`unicode-segmentation` 1.14.0](https://github.com/unicode-rs/unicode-segmentation) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2015 The Rust Project Developers<br>Authors: kwantam &lt;kwantam@gmail.com&gt;; Manish Goregaokar &lt;manishsmail@gmail.com&gt; | N25 |
 | [`unicode-width` 0.2.3](https://github.com/unicode-rs/unicode-width) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2015 The Rust Project Developers<br>Authors: kwantam &lt;kwantam@gmail.com&gt;; Manish Goregaokar &lt;manishsmail@gmail.com&gt; | N25 |
+| [`ureq` 3.6.1](https://github.com/algesten/ureq) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2019 Martin Algesten<br>Authors: Martin Algesten &lt;martin@algesten.se&gt;; Jacob Hoffman-Andrews &lt;ureq@hoffman-andrews.com&gt; | - |
+| [`ureq-proto` 0.7.3](https://github.com/algesten/ureq-proto) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright 2022 Martin Algesten<br>Authors: Martin Algesten &lt;martin@algesten.se&gt; | - |
 | [`url` 2.5.9](https://github.com/servo/rust-url) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2013-2025 The rust-url developers<br>Authors: The rust-url developers | - |
+| [`utf8-zero` 0.8.1](https://github.com/algesten/utf8-zero) | MIT<br>declared: `MIT OR Apache-2.0` | Authors: Simon Sapin &lt;simon.sapin@exyr.org&gt;; Martin Algesten &lt;martin@algesten.se&gt; | - |
 | [`utf8_iter` 1.1.0](https://github.com/hsivonen/utf8_iter) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright Mozilla Foundation<br>Authors: Henri Sivonen &lt;hsivonen@hsivonen.fi&gt; | N26 |
 | [`utf8parse` 0.2.2](https://github.com/alacritty/vte) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2016 Joe Wilm<br>Authors: Joe Wilm &lt;joe@jwilm.com&gt;; Christian Duerr &lt;contact@christianduerr.com&gt; | - |
 | [`utf_types` 1.0.0](https://github.com/hsivonen/utf_types) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright Mozilla Foundation<br>Authors: Henri Sivonen &lt;hsivonen@hsivonen.fi&gt; | N27 |
 | [`uuid` 1.30.0](https://github.com/uuid-rs/uuid) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2014 The Rust Project Developers; Copyright (c) 2018 Ashley Mannix, Christopher Armstrong, Dylan DPC, Hunar Roop Kahlon | - |
+| [`vcpkg` 0.2.15](https://github.com/mcgoo/vcpkg-rs) | MIT<br>declared: `MIT/Apache-2.0` | Copyright: Copyright (c) 2017 Jim McGrath<br>Authors: Jim McGrath &lt;jimmc2@gmail.com&gt; | - |
 | [`vello_common` 0.4.0](https://github.com/linebender/vello) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright 2020 the Vello Authors | - |
 | [`vello_cpu` 0.4.0](https://github.com/linebender/vello) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright 2020 the Vello Authors | - |
 | [`version_check` 0.9.5](https://github.com/SergioBenitez/version_check) | MIT<br>declared: `MIT/Apache-2.0` | Copyright: Copyright (c) 2017-2018 Sergio Benitez<br>Authors: Sergio Benitez &lt;sb@sergio.bz&gt; | - |
@@ -500,6 +522,7 @@ the next section.
 | [`web-sys` 0.3.107](https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/web-sys) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2014 Alex Crichton<br>Authors: The wasm-bindgen Developers | - |
 | [`web-time` 1.1.0](https://github.com/daxpedda/web-time) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2023 dAxpeDDa | - |
 | [`webbrowser` 1.2.8](https://github.com/amodm/webbrowser-rs) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2015-2022 Amod Malviya<br>Authors: Amod Malviya @amodm | - |
+| [`webpki-root-certs` 1.0.12](https://github.com/rustls/webpki-roots) | CDLA-Permissive-2.0 | Authors and contributors of the package (not separately declared in its packaged files). | - |
 | [`weezl` 0.1.12](https://github.com/image-rs/weezl) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) HeroicKatora 2020<br>Authors: The image-rs Developers | - |
 | [`wgpu` 30.0.2](https://github.com/gfx-rs/wgpu) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2025 The gfx-rs developers<br>Authors: gfx-rs developers | - |
 | [`wgpu-core` 30.0.2](https://github.com/gfx-rs/wgpu) | MIT<br>declared: `MIT OR Apache-2.0` | Copyright: Copyright (c) 2025 The gfx-rs developers<br>Authors: gfx-rs developers | - |
@@ -562,6 +585,7 @@ the next section.
 | [`zerocopy-derive` 0.8.66](https://github.com/google/zerocopy) | MIT<br>declared: `BSD-2-Clause OR Apache-2.0 OR MIT` | Copyright: Copyright 2019 The Fuchsia Authors.; Copyright 2023 The Fuchsia Authors | - |
 | [`zerofrom` 0.1.8](https://github.com/unicode-org/icu4x) | Unicode-3.0 | Copyright: Copyright © 2020-2024 Unicode, Inc.<br>Authors: The ICU4X Project Developers | - |
 | [`zerofrom-derive` 0.1.8](https://github.com/unicode-org/icu4x) | Unicode-3.0 | Copyright: Copyright © 2020-2024 Unicode, Inc.<br>Authors: Manish Goregaokar &lt;manishsmail@gmail.com&gt; | - |
+| [`zeroize` 1.9.2](https://github.com/RustCrypto/utils) | MIT<br>declared: `Apache-2.0 OR MIT` | Copyright: Copyright (c) 2018-2026 The RustCrypto Project Developers<br>Authors: The RustCrypto Project Developers | - |
 | [`zerotrie` 0.2.5](https://github.com/unicode-org/icu4x) | Unicode-3.0 | Copyright: Copyright © 2020-2024 Unicode, Inc.<br>Authors: The ICU4X Project Developers | - |
 | [`zerovec` 0.11.9](https://github.com/unicode-org/icu4x) | Unicode-3.0 | Copyright: Copyright © 2020-2024 Unicode, Inc.<br>Authors: The ICU4X Project Developers | - |
 | [`zerovec-derive` 0.11.7](https://github.com/unicode-org/icu4x) | Unicode-3.0 | Copyright: Copyright © 2020-2024 Unicode, Inc.<br>Authors: Manish Goregaokar &lt;manishsmail@gmail.com&gt; | - |
@@ -1862,7 +1886,8 @@ modified by someone else and passed on, the recipients should know
 that what they have is not the original version, so that the original
 author's reputation will not be affected by problems that might be
 introduced by others.
-
+
+
   Finally, software patents pose a constant threat to the existence of
 any free program.  We wish to make sure that a company cannot
 effectively restrict the users of a free program by obtaining a
@@ -1918,7 +1943,8 @@ modification follow.  Pay close attention to the difference between a
 "work based on the library" and a "work that uses the library".  The
 former contains code derived from the library, whereas the latter must
 be combined with the library in order to run.
-
+
+
                   GNU LESSER GENERAL PUBLIC LICENSE
    TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
 
@@ -1965,7 +1991,8 @@ Library.
   You may charge a fee for the physical act of transferring a copy,
 and you may at your option offer warranty protection in exchange for a
 fee.
-
+
+
   2. You may modify your copy or copies of the Library or any portion
 of it, thus forming a work based on the Library, and copy and
 distribute such modifications or work under the terms of Section 1
@@ -2023,7 +2050,8 @@ instead of to this License.  (If a newer version than version 2 of the
 ordinary GNU General Public License has appeared, then you can specify
 that version instead if you wish.)  Do not make any other change in
 these notices.
-
+
+
   Once this change is made in a given copy, it is irreversible for
 that copy, so the ordinary GNU General Public License applies to all
 subsequent copies and derivative works made from that copy.
@@ -2074,7 +2102,8 @@ Library will still fall under Section 6.)
 distribute the object code for the work under the terms of Section 6.
 Any executables containing that work also fall under Section 6,
 whether or not they are linked directly with the Library itself.
-
+
+
   6. As an exception to the Sections above, you may also combine or
 link a "work that uses the Library" with the Library to produce a
 work containing portions of the Library, and distribute that work
@@ -2136,7 +2165,8 @@ restrictions of other proprietary libraries that do not normally
 accompany the operating system.  Such a contradiction means you cannot
 use both them and the Library together in an executable that you
 distribute.
-
+
+
   7. You may place library facilities that are a work based on the
 Library side-by-side in a single library together with other library
 facilities not covered by this License, and distribute such a combined
@@ -2177,7 +2207,8 @@ subject to these terms and conditions.  You may not impose any further
 restrictions on the recipients' exercise of the rights granted herein.
 You are not responsible for enforcing compliance by third parties with
 this License.
-
+
+
   11. If, as a consequence of a court judgment or allegation of patent
 infringement or for any other reason (not limited to patent issues),
 conditions are imposed on you (whether by court order, agreement or
@@ -2230,7 +2261,8 @@ conditions either of that version or of any later version published by
 the Free Software Foundation.  If the Library does not specify a
 license version number, you may choose any version ever published by
 the Free Software Foundation.
-
+
+
   14. If you wish to incorporate parts of the Library into other free
 programs whose distribution conditions are incompatible with these,
 write to the author to ask for permission.  For software which is
@@ -2264,7 +2296,8 @@ SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
 DAMAGES.
 
                      END OF TERMS AND CONDITIONS
-
+
+
            How to Apply These Terms to Your New Libraries
 
   If you develop a new library, and you want it to be of the greatest
@@ -2320,6 +2353,74 @@ notices, in the Rust crates table above. The copyright notice line for the
 MIT, BSD, ISC and zlib licences is supplied for each crate in that table
 rather than left as an unfilled template here. The remaining texts are
 reproduced verbatim.
+
+### Community Data License Agreement - Permissive - Version 2.0
+
+Used by `webpki-root-certs` 1.0.12 (CDLA-Permissive-2.0).
+
+~~~~text
+# Community Data License Agreement - Permissive - Version 2.0
+
+This is the Community Data License Agreement - Permissive, Version
+2.0 (the "agreement"). Data Provider(s) and Data Recipient(s) agree
+as follows:
+
+## 1. Provision of the Data
+
+1.1. A Data Recipient may use, modify, and share the Data made
+available by Data Provider(s) under this agreement if that Data
+Recipient follows the terms of this agreement.
+
+1.2. This agreement does not impose any restriction on a Data
+Recipient's use, modification, or sharing of any portions of the
+Data that are in the public domain or that may be used, modified,
+or shared under any other legal exception or limitation.
+
+## 2. Conditions for Sharing Data
+
+2.1. A Data Recipient may share Data, with or without modifications, so
+long as the Data Recipient makes available the text of this agreement
+with the shared Data.
+
+## 3. No Restrictions on Results
+
+3.1. This agreement does not impose any restriction or obligations
+with respect to the use, modification, or sharing of Results.
+
+## 4. No Warranty; Limitation of Liability
+
+4.1. All Data Recipients receive the Data subject to the following
+terms:
+
+THE DATA IS PROVIDED ON AN "AS IS" BASIS, WITHOUT REPRESENTATIONS,
+WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED
+INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR CONDITIONS OF TITLE,
+NON-INFRINGEMENT, MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+NO DATA PROVIDER SHALL HAVE ANY LIABILITY FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING
+WITHOUT LIMITATION LOST PROFITS), HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE DATA OR RESULTS,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+## 5. Definitions
+
+5.1. "Data" means the material received by a Data Recipient under
+this agreement.
+
+5.2. "Data Provider" means any person who is the source of Data
+provided under this agreement and in reliance on a Data Recipient's
+agreement to its terms.
+
+5.3. "Data Recipient" means any person who receives Data directly
+or indirectly from a Data Provider and agrees to the terms of this
+agreement.
+
+5.4. "Results" means any outcome obtained by computational analysis
+of Data, including for example machine learning models and models'
+insights.
+~~~~
 
 ### MIT License
 
