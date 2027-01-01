@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6" alt="Platform: Windows 10 | 11">
-  <img src="https://img.shields.io/badge/Rust-1.85%2B-orange?logo=rust" alt="Rust 1.85+">
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux-0078D6" alt="Platform: Windows 10 | 11 | Linux">
+  <img src="https://img.shields.io/badge/Rust-1.96%2B-orange?logo=rust" alt="Rust 1.96+">
   <img src="https://img.shields.io/badge/license-GPLv3-blue" alt="License: GPLv3">
 </p>
 
@@ -52,15 +52,15 @@
 
 | Feature                                              | Status         |
 | ---------------------------------------------------- |:--------------:|
-| Time element                                         | ✅ Supported    |
+| Digital time element                                 | ✅ Supported    |
 | Custom background images                             | ✅ Supported    |
 | Custom fonts for elements                            | ✅ Supported    |
 | Preview image rendering                              | ✅ Supported    |
 | `.bin` watch face export                             | ✅ Supported    |
 | Project saving                                       | ✅ Supported    |
+| Identifying watch face format used by your watch     | ✅ Supported    |
 | Other elements (date, steps, weather, battery, etc.) | 🗓️ Planned     |
 | Uploading to the watch                               | 🔜 Coming soon |
-| Identifying watch face format used by your watch     | ✅ Supported    |
 
 ### Watch face formats
 
@@ -74,6 +74,10 @@
 
 > *Some Da Fit watches (mainly SiFli chip watches) do not use the generic Da Fit/MoYoung formats, instead they use a custom format. Watches that use custom formats are not supported by this app.
 
+### Identifying watch face format
+
+The **Watch format** tab identifies the watch face format used by a watch. Enter the watch's store values from [daWatch](https://github.com/itzzzneoo/daWatch) in About -> watch info (`tpls`, `fv`, `api_ver`, `func_ver` and `max_size`) then click **Download 5 faces & check**. The app downloads five random watch faces to a temp folder, cross-checks their headers and canvas sizes, and reports the detected format and whether daWatchFace supports it. In a future BLE update (which will also introduce uploading the watch faces directly to the watch), you will not have to use the mobile daWatch app to get the watch's store values.
+
 ### Resolutions
 
 | Resolution               | Status      |
@@ -83,11 +87,14 @@
 
 ## Platforms
 
-| Platform        | Status         |
-| --------------- |:--------------:|
-| Windows         | ✅ Supported    |
-| macOS and Linux | 🔜 Coming soon |
-| Android         | 🗓️ Planned     |
+| Platform                    | Status          |
+| --------------------------- |:---------------:|
+| Windows 10 / 11 (x86_64)    | ✅ Supported     |
+| Linux (x86_64, glibc 2.28+) | ✅ Supported     |
+| macOS                       | ❌ Not supported |
+| Android                     | 🗓️ Planned      |
+
+The Linux binaries require glibc 2.28 or newer. This covers current Debian/Ubuntu, Fedora/RHEL/Rocky and Arch releases.
 
 ### Uploading watch faces
 
@@ -95,23 +102,52 @@ daWatchFace doesn't support uploading to the watch yet. **[daWatch](https://gith
 
 ## 📦 Getting the app
 
-1. Download the `.exe` from the **Releases** page.
+### Windows
+
+1. Download `daWatchFace.exe` from the **Releases** page.
 2. Run it. It's portable and self-contained, so there's nothing to install.
 
 The executable is unsigned, so Windows SmartScreen may show a warning when you run it.
 
 Projects and settings are stored in `%APPDATA%\daWatchFace`.
 
+### Linux
+
+1. Download `daWatchFace` from the **Releases** page.
+2. Make it executable if needed (`chmod +x daWatchFace`) and run it from a desktop session with X11 or Wayland.
+
+Projects and settings are stored in `$XDG_DATA_HOME/daWatchFace`.
+
 ## Building from source
 
 ### Requirements
 
-- Windows 10 or 11
+- Windows 10 or 11, or Linux (x86_64)
 - A stable Rust toolchain, **1.96 or newer** (edition 2024)
+- On Linux: a C compiler and development headers for Wayland/X11 and OpenGL/EGL. System OpenSSL is not required.
+
+<details>
+<summary><b>Linux build dependencies</b></summary>
+
+<br>
+
+On Fedora:
+
+```sh
+sudo dnf install gcc gcc-c++ make pkgconf-pkg-config wayland-devel libxkbcommon-devel libX11-devel libXcursor-devel libXrandr-devel libXi-devel mesa-libGL-devel mesa-libEGL-devel
+```
+
+On Debian/Ubuntu:
+
+```sh
+sudo apt install build-essential pkg-config libwayland-dev libxkbcommon-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev libegl1-mesa-dev
+```
+
+</details>
 
 ### Build and run
 
-From the `daWatchFace` folder:
+From the `daWatchFace` folder on Windows (PowerShell):
 
 ```powershell
 cargo test --workspace
@@ -119,7 +155,13 @@ cargo build --release -p dawatchface-app
 .\target\release\daWatchFace.exe
 ```
 
-The three Google Sans faces are embedded at compile time, so the executable needs no separate runtime or DLLs.
+On Linux:
+
+```sh
+cargo test --workspace
+cargo build --release -p dawatchface-app
+./target/release/daWatchFace
+```
 
 <details>
 <summary><b>Linker errors with the GNU toolchain?</b></summary>
@@ -136,7 +178,7 @@ $env:Path = "$env:USERPROFILE\.cargo\bin;$env:USERPROFILE\.rustup\toolchains\sta
 
 ### Full checks and release builds
 
-```powershell
+```sh
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
@@ -144,23 +186,17 @@ cargo build --release -p dawatchface-app
 cargo build --release -p dawatchface-cli
 ```
 
-| Output                               | Description                                                               |
-| ------------------------------------ | ------------------------------------------------------------------------- |
-| `target\release\daWatchFace.exe`     | GUI app (`dawatchface-app` crate)                                         |
-| `target\release\dawatchface-cli.exe` | Headless inspection, validation and render tool (`dawatchface-cli` crate) |
-
-### Packaging a release
-
-`scripts\build.ps1` runs formatting, Clippy, the default test suite and the release builds. It then creates `dist\daWatchFace-1.0.0\` and a zip archive of it, containing:
-
-- Both executables
-- `README.md`, `LICENSE` and `THIRD-PARTY-NOTICES.md`
-- `licences\OFL-GoogleSans.txt`
+| Output                               | Description                                |
+| ------------------------------------ | ------------------------------------------ |
+| `target\release\daWatchFace.exe`     | Windows GUI app (`dawatchface-app` crate)  |
+| `target\release\dawatchface-cli.exe` | Windows CLI tool (`dawatchface-cli` crate) |
+| `target/release/daWatchFace`         | Linux GUI app (`dawatchface-app` crate)    |
+| `target/release/dawatchface-cli`     | Linux CLI tool (`dawatchface-cli` crate)   |
 
 ## 💻 Command-line tool
 
 ```text
-daWatchFace CLI 1.0.0
+daWatchFace CLI 1.1.0
 
 USAGE:
   dawatchface-cli <command> [options]
@@ -176,6 +212,8 @@ USAGE:
 | `face <project-id>`             | Render or export a saved project                          |
 | `corpus <dir>`                  | Parse and validate every `.bin` under a folder            |
 | `ble info \| scan \| upload`    | Bluetooth upload status                                   |
+
+Bluetooth upload is disabled in this build: `ble info` reports it as unsupported, and `ble scan` / `ble upload` exit with an explanation.
 
 <details>
 <summary><b>All options for <code>render</code>, <code>decode-bg</code> and <code>face</code></b></summary>
@@ -201,14 +239,12 @@ daWatchFace/
 ├── assets/
 │   ├── branding/        Branding assets
 │   ├── fonts/           Fonts
-│   └── screenshots/     README screenshots
+│   └── screenshots/     Screenshots
 ├── crates/
 │   ├── core/            dawatchface-core: face pipeline, encoder, validator, store (no GUI/BLE)
 │   ├── ble/             dawatchface-ble: capability gate for Bluetooth upload
 │   ├── cli/             dawatchface-cli: command-line tool
 │   └── app/             dawatchface-app: desktop GUI (binary: daWatchFace)
-├── scripts/
-│   └── build.ps1
 ├── Cargo.toml
 ├── Cargo.lock
 ├── README.md
@@ -216,7 +252,7 @@ daWatchFace/
 └── LICENSE
 ```
 
-**Key dependencies** (pinned in `Cargo.lock`): `eframe`/`egui` 0.38.1 (wgpu backend), `image` 0.25.10, `ab_glyph` 0.2.33, `rfd` 0.18.0, `serde`/`serde_json`, `sha2`, `uuid`, `chrono` and `directories`.
+**Key dependencies** (pinned in `Cargo.lock`): `eframe`/`egui` 0.38.1 (wgpu backend), `image` 0.25.10, `ab_glyph` 0.2.33, `rfd` 0.18.0, `ureq` 3.6.1 (`native-tls`/SChannel on Windows, `rustls`/`aws-lc-rs` with `webpki-roots` on Linux; no system OpenSSL), `serde`/`serde_json`, `sha2`, `uuid`, `chrono` and `directories`.
 
 ## 🤝 Contributing
 

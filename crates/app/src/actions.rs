@@ -252,10 +252,10 @@ impl WatchFaceApp {
         } else {
             self.settings.last_render_dir = Some(dir);
         }
-        if let Some(store) = &self.store {
-            if let Err(e) = store.save_settings(&self.settings) {
-                log::warn!("could not save settings: {e}");
-            }
+        if let Some(store) = &self.store
+            && let Err(e) = store.save_settings(&self.settings)
+        {
+            log::warn!("could not save settings: {e}");
         }
     }
 }

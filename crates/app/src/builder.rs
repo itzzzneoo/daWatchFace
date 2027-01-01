@@ -271,10 +271,10 @@ impl BuilderState {
     }
 
     fn after_history_restore(&mut self, ctx: &egui::Context, store: &ProjectStore) {
-        if let Some(id) = &self.selection {
-            if !self.project.elements.iter().any(|e| &e.id == id) {
-                self.selection = None;
-            }
+        if let Some(id) = &self.selection
+            && !self.project.elements.iter().any(|e| &e.id == id)
+        {
+            self.selection = None;
         }
         self.hover = None;
         self.drag = None;
@@ -706,10 +706,10 @@ impl crate::WatchFaceApp {
         let Some(store) = self.store.clone() else {
             return;
         };
-        if let Some(b) = self.builder.as_mut() {
-            if b.undo(ctx, &store) {
-                log::debug!("undo -> {} history entries left", b.undo.undo_len());
-            }
+        if let Some(b) = self.builder.as_mut()
+            && b.undo(ctx, &store)
+        {
+            log::debug!("undo -> {} history entries left", b.undo.undo_len());
         }
     }
 
@@ -717,10 +717,10 @@ impl crate::WatchFaceApp {
         let Some(store) = self.store.clone() else {
             return;
         };
-        if let Some(b) = self.builder.as_mut() {
-            if b.redo(ctx, &store) {
-                log::debug!("redo -> {} redo entries left", b.undo.redo_len());
-            }
+        if let Some(b) = self.builder.as_mut()
+            && b.redo(ctx, &store)
+        {
+            log::debug!("redo -> {} redo entries left", b.undo.redo_len());
         }
     }
 
@@ -803,11 +803,11 @@ impl crate::WatchFaceApp {
             .unwrap_or_else(|| "png".to_string());
         let new_rel = format!("assets/bg-{}.{}", &sha[..12.min(sha.len())], ext);
         let new_path = dir.join(&new_rel);
-        if !new_path.exists() {
-            if let Err(e) = write_atomic(&new_path, &bytes) {
-                log::warn!("could not archive background asset: {e}");
-                return;
-            }
+        if !new_path.exists()
+            && let Err(e) = write_atomic(&new_path, &bytes)
+        {
+            log::warn!("could not archive background asset: {e}");
+            return;
         }
         let old_rel_c = old_rel.clone();
         let new_rel_c = new_rel.clone();
@@ -876,10 +876,10 @@ impl crate::WatchFaceApp {
                 let nr = format!("assets/bg-{}.{}", &sha[..12.min(sha.len())], ext);
                 if nr != rel {
                     let np = dir.join(&nr);
-                    if !np.exists() {
-                        if let Err(e) = write_atomic(&np, &b) {
-                            log::warn!("could not store content-addressed background: {e}");
-                        }
+                    if !np.exists()
+                        && let Err(e) = write_atomic(&np, &b)
+                    {
+                        log::warn!("could not store content-addressed background: {e}");
                     }
                 }
                 nr

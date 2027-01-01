@@ -142,11 +142,11 @@ impl WatchFaceApp {
             if rgb.len() != (THUMB_W * THUMB_H * 3) as usize {
                 continue;
             }
-            if let Some(existing) = old.remove(&p.id) {
-                if existing.updated_at == p.updated_at {
-                    thumbs.insert(p.id.clone(), existing);
-                    continue;
-                }
+            if let Some(existing) = old.remove(&p.id)
+                && existing.updated_at == p.updated_at
+            {
+                thumbs.insert(p.id.clone(), existing);
+                continue;
             }
             let img = ColorImage::from_rgb([THUMB_W as usize, THUMB_H as usize], rgb);
             let tex = ctx.load_texture(format!("lib_thumb_{}", p.id), img, TextureOptions::LINEAR);
@@ -161,20 +161,20 @@ impl WatchFaceApp {
         self.library.thumbs = thumbs;
         self.library.projects = projects;
         // Drop transient UI that pointed at projects which no longer exist.
-        if let Some(r) = &self.library.renaming {
-            if !self.library.projects.iter().any(|p| p.id == r.id) {
-                self.library.renaming = None;
-            }
+        if let Some(r) = &self.library.renaming
+            && !self.library.projects.iter().any(|p| p.id == r.id)
+        {
+            self.library.renaming = None;
         }
-        if let Some(d) = &self.library.delete_target {
-            if !self.library.projects.iter().any(|p| p.id == d.id) {
-                self.library.delete_target = None;
-            }
+        if let Some(d) = &self.library.delete_target
+            && !self.library.projects.iter().any(|p| p.id == d.id)
+        {
+            self.library.delete_target = None;
         }
-        if let Some(c) = &self.library.corrupt {
-            if !self.library.projects.iter().any(|p| p.id == c.id) {
-                self.library.corrupt = None;
-            }
+        if let Some(c) = &self.library.corrupt
+            && !self.library.projects.iter().any(|p| p.id == c.id)
+        {
+            self.library.corrupt = None;
         }
     }
 
@@ -1616,62 +1616,62 @@ fn show_card(
     let date_y = thumb_rect.bottom() + 32.0;
     let mut is_renaming = false;
 
-    if let Some(r) = renaming.as_mut() {
-        if r.id == p.id {
-            is_renaming = true;
-            let field_rect = Rect::from_min_size(
-                Pos2::new(inner_l, thumb_rect.bottom() + 7.0),
-                Vec2::new(inner_w, 28.0),
+    if let Some(r) = renaming.as_mut()
+        && r.id == p.id
+    {
+        is_renaming = true;
+        let field_rect = Rect::from_min_size(
+            Pos2::new(inner_l, thumb_rect.bottom() + 7.0),
+            Vec2::new(inner_w, 28.0),
+        );
+        let te_resp = ui
+            .scope_builder(
+                UiBuilder::new()
+                    .max_rect(field_rect)
+                    .layout(Layout::left_to_right(Align::Center)),
+                |ui| {
+                    ui.add(
+                        TextEdit::singleline(&mut r.buf)
+                            .id(Id::unique(("card_rename", &p.id)))
+                            .desired_width(inner_w)
+                            .char_limit(60)
+                            .margin(Margin::symmetric(6, 4))
+                            .hint_text("Project name"),
+                    )
+                },
+            )
+            .inner;
+        if r.focus {
+            te_resp.request_focus();
+            r.focus = false;
+        }
+        let enter = ui.input(|i| i.key_pressed(Key::Enter));
+        let esc = ui.input(|i| i.key_pressed(Key::Escape));
+        if esc {
+            actions.push(LibAction::RenameCancel);
+        } else if enter || te_resp.lost_focus() {
+            actions.push(LibAction::RenameSubmit {
+                id: p.id.clone(),
+                name: r.buf.clone(),
+            });
+        }
+        let hint_font = theme::font(11.0);
+        if let Some(err) = &r.error {
+            painter.text(
+                Pos2::new(inner_l, field_rect.bottom() + 15.0),
+                Align2::LEFT_CENTER,
+                fit_text(&painter, err, hint_font.clone(), inner_w),
+                hint_font,
+                theme::DANGER,
             );
-            let te_resp = ui
-                .scope_builder(
-                    UiBuilder::new()
-                        .max_rect(field_rect)
-                        .layout(Layout::left_to_right(Align::Center)),
-                    |ui| {
-                        ui.add(
-                            TextEdit::singleline(&mut r.buf)
-                                .id(Id::unique(("card_rename", &p.id)))
-                                .desired_width(inner_w)
-                                .char_limit(60)
-                                .margin(Margin::symmetric(6, 4))
-                                .hint_text("Project name"),
-                        )
-                    },
-                )
-                .inner;
-            if r.focus {
-                te_resp.request_focus();
-                r.focus = false;
-            }
-            let enter = ui.input(|i| i.key_pressed(Key::Enter));
-            let esc = ui.input(|i| i.key_pressed(Key::Escape));
-            if esc {
-                actions.push(LibAction::RenameCancel);
-            } else if enter || te_resp.lost_focus() {
-                actions.push(LibAction::RenameSubmit {
-                    id: p.id.clone(),
-                    name: r.buf.clone(),
-                });
-            }
-            let hint_font = theme::font(11.0);
-            if let Some(err) = &r.error {
-                painter.text(
-                    Pos2::new(inner_l, field_rect.bottom() + 15.0),
-                    Align2::LEFT_CENTER,
-                    fit_text(&painter, err, hint_font.clone(), inner_w),
-                    hint_font,
-                    theme::DANGER,
-                );
-            } else {
-                painter.text(
-                    Pos2::new(inner_l, field_rect.bottom() + 15.0),
-                    Align2::LEFT_CENTER,
-                    "Enter to save · Esc to cancel",
-                    hint_font,
-                    theme::MUTED,
-                );
-            }
+        } else {
+            painter.text(
+                Pos2::new(inner_l, field_rect.bottom() + 15.0),
+                Align2::LEFT_CENTER,
+                "Enter to save · Esc to cancel",
+                hint_font,
+                theme::MUTED,
+            );
         }
     }
 

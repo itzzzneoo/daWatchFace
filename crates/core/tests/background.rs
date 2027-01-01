@@ -56,7 +56,9 @@ fn gradient_image(w: u32, h: u32) -> RgbaImage {
 }
 
 fn distinct_rgb565(rgb: &[u8]) -> BTreeSet<u16> {
-    rgb.chunks_exact(3)
+    rgb.as_chunks::<3>()
+        .0
+        .iter()
         .map(|c| Rgb565::from_rgb8(c[0], c[1], c[2]).0)
         .collect()
 }
@@ -96,7 +98,7 @@ fn palette_is_bounded_and_dither_off_uses_only_palette_colours() {
     );
     // Every mapped pixel is exactly one of the palette entries.
     let pal: BTreeSet<[u8; 3]> = palette.iter().copied().collect();
-    for c in mapped.chunks_exact(3) {
+    for c in mapped.as_chunks::<3>().0 {
         assert!(
             pal.contains(&[c[0], c[1], c[2]]),
             "colour {c:?} not in palette"
@@ -127,7 +129,7 @@ fn solid_fallback_respects_colour_and_darken() {
     };
     let out = process_background(None, &params);
     assert!(out.fits());
-    assert!(out.rgb.chunks_exact(3).all(|c| c == [255, 0, 0]));
+    assert!(out.rgb.as_chunks::<3>().0.iter().all(|c| c == &[255, 0, 0]));
     assert!(out.blob.unwrap().len() < MAX_IMAGE_BLOB);
 
     let params = BackgroundParams {

@@ -444,17 +444,17 @@ impl Project {
         // Element overrides only when they are not bundled fonts.
         let face = self.fonts.face_font.clone();
         for el in &mut self.elements {
-            if let Some(font) = el.style.font.clone() {
-                if !is_bundled_font(&font) {
-                    let new_ref = f(&font);
-                    if new_ref != font {
-                        el.style.font = if new_ref == face || new_ref.is_empty() {
-                            None
-                        } else {
-                            Some(new_ref)
-                        };
-                        changed = true;
-                    }
+            if let Some(font) = el.style.font.clone()
+                && !is_bundled_font(&font)
+            {
+                let new_ref = f(&font);
+                if new_ref != font {
+                    el.style.font = if new_ref == face || new_ref.is_empty() {
+                        None
+                    } else {
+                        Some(new_ref)
+                    };
+                    changed = true;
                 }
             }
         }
@@ -530,16 +530,16 @@ impl Project {
         // --- background ---
         {
             let bg = &mut self.background;
-            if let Some(img) = &bg.image {
-                if !is_safe_relative_asset_path(img) {
-                    note(
-                        &mut notices,
-                        format!(
-                            "Background path '{img}' is outside the project folder; reset to a flat colour."
-                        ),
-                    );
-                    bg.image = None;
-                }
+            if let Some(img) = &bg.image
+                && !is_safe_relative_asset_path(img)
+            {
+                note(
+                    &mut notices,
+                    format!(
+                        "Background path '{img}' is outside the project folder; reset to a flat colour."
+                    ),
+                );
+                bg.image = None;
             }
             for (name, v) in [("focal.x", &mut bg.focal.x), ("focal.y", &mut bg.focal.y)] {
                 if !v.is_finite() {
@@ -725,16 +725,16 @@ impl Project {
                             el.style.colour = DEFAULT_ELEMENT_COLOUR.to_string();
                         }
                     }
-                    if let Some(font) = el.style.font.clone() {
-                        if font == face || (!is_bundled_font(&font) && !custom_ids.contains(&font))
-                        {
-                            el.style.font = None;
-                            if !is_bundled_font(&font) {
-                                edits.push(format!(
-                                    "Element '{}': font override '{font}' is not available; using the face font.",
-                                    el.name
-                                ));
-                            }
+                    if let Some(font) = el.style.font.clone()
+                        && (font == face
+                            || (!is_bundled_font(&font) && !custom_ids.contains(&font)))
+                    {
+                        el.style.font = None;
+                        if !is_bundled_font(&font) {
+                            edits.push(format!(
+                                "Element '{}': font override '{font}' is not available; using the face font.",
+                                el.name
+                            ));
                         }
                     }
                     let ox = el.x;

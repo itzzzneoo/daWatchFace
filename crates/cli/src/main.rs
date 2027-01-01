@@ -153,11 +153,11 @@ fn read_file(path: &str) -> Result<Vec<u8>> {
 
 fn write_file(path: &str, bytes: &[u8]) -> Result<()> {
     let p = Path::new(path);
-    if let Some(parent) = p.parent() {
-        if !parent.as_os_str().is_empty() {
-            std::fs::create_dir_all(parent)
-                .with_context(|| format!("could not create {}", parent.display()))?;
-        }
+    if let Some(parent) = p.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        std::fs::create_dir_all(parent)
+            .with_context(|| format!("could not create {}", parent.display()))?;
     }
     write_atomic(p, bytes).with_context(|| format!("could not write {path}"))
 }
@@ -649,15 +649,16 @@ fn cmd_decode_bg(args: &[String]) -> Result<ExitCode> {
     ];
 
     let mut result = process_background(Some(&img), &params);
-    if !result.fits() && opts.flag("--auto-fit") {
-        if let Some(found) = auto_fit(Some(&img), &params) {
-            println!(
-                "auto-fit: blur {} px, colours {}, dither {}",
-                found.blur_sigma, found.colours, found.dither
-            );
-            params = found;
-            result = process_background(Some(&img), &params);
-        }
+    if !result.fits()
+        && opts.flag("--auto-fit")
+        && let Some(found) = auto_fit(Some(&img), &params)
+    {
+        println!(
+            "auto-fit: blur {} px, colours {}, dither {}",
+            found.blur_sigma, found.colours, found.dither
+        );
+        params = found;
+        result = process_background(Some(&img), &params);
     }
 
     let png = encode_png_rgb(&result.rgb, CANVAS_W, CANVAS_H)

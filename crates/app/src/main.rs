@@ -1,7 +1,7 @@
 //! daWatchFace - desktop builder for smartwatch watch faces.
 //! This crate contains the eframe/egui GUI.
 
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod actions;
 mod builder;
@@ -337,29 +337,27 @@ impl WatchFaceApp {
                                         {
                                             ui.add_space(2.0);
                                             ui.horizontal_wrapped(|ui| {
-                                                if let Some(sha) = &toast.sha {
-                                                    if theme::button(
+                                                if let Some(sha) = &toast.sha
+                                                    && theme::button(
                                                         ui,
                                                         Some(Icon::Copy),
                                                         "Copy SHA-256",
                                                         BtnKind::Secondary,
                                                     )
                                                     .clicked()
-                                                    {
-                                                        actions.push(Action::Copy(sha.clone()));
-                                                    }
+                                                {
+                                                    actions.push(Action::Copy(sha.clone()));
                                                 }
-                                                if let Some(path) = &toast.path {
-                                                    if theme::button(
+                                                if let Some(path) = &toast.path
+                                                    && theme::button(
                                                         ui,
                                                         Some(Icon::Folder),
                                                         "Show in folder",
                                                         BtnKind::Secondary,
                                                     )
                                                     .clicked()
-                                                    {
-                                                        actions.push(Action::Reveal(path.clone()));
-                                                    }
+                                                {
+                                                    actions.push(Action::Reveal(path.clone()));
                                                 }
                                                 if toast.retry.is_some()
                                                     && theme::button(
@@ -435,14 +433,14 @@ impl WatchFaceApp {
                 b.save_due = None;
                 b.last_saved = Some(Local::now());
                 // Keep the cached thumbnail current once a validated compute exists.
-                if let Some(comp) = &b.comp {
-                    if comp.is_ready() {
-                        let hash = sha256_hex(&comp.thumb_rgb);
-                        if b.last_thumb_hash.as_deref() != Some(hash.as_str()) {
-                            match store.write_thumbnail(&id, &comp.thumb_rgb) {
-                                Ok(()) => b.last_thumb_hash = Some(hash),
-                                Err(e) => log::warn!("could not write thumbnail: {e}"),
-                            }
+                if let Some(comp) = &b.comp
+                    && comp.is_ready()
+                {
+                    let hash = sha256_hex(&comp.thumb_rgb);
+                    if b.last_thumb_hash.as_deref() != Some(hash.as_str()) {
+                        match store.write_thumbnail(&id, &comp.thumb_rgb) {
+                            Ok(()) => b.last_thumb_hash = Some(hash),
+                            Err(e) => log::warn!("could not write thumbnail: {e}"),
                         }
                     }
                 }
@@ -475,34 +473,34 @@ impl WatchFaceApp {
             };
             if b.read_only.is_none() {
                 b.commit_tx();
-                if b.dirty {
-                    if let Some(store) = store {
-                        b.saving = true;
-                        let id = b.project_id.clone();
-                        match store.save(&mut b.project) {
-                            Ok(()) => {
-                                b.saving = false;
-                                b.dirty = false;
-                                b.save_error = None;
-                                b.last_saved = Some(Local::now());
-                                if let Some(comp) = &b.comp {
-                                    if comp.is_ready() {
-                                        let hash = sha256_hex(&comp.thumb_rgb);
-                                        if b.last_thumb_hash.as_deref() != Some(hash.as_str())
-                                            && store.write_thumbnail(&id, &comp.thumb_rgb).is_ok()
-                                        {
-                                            b.last_thumb_hash = Some(hash);
-                                        }
-                                    }
+                if b.dirty
+                    && let Some(store) = store
+                {
+                    b.saving = true;
+                    let id = b.project_id.clone();
+                    match store.save(&mut b.project) {
+                        Ok(()) => {
+                            b.saving = false;
+                            b.dirty = false;
+                            b.save_error = None;
+                            b.last_saved = Some(Local::now());
+                            if let Some(comp) = &b.comp
+                                && comp.is_ready()
+                            {
+                                let hash = sha256_hex(&comp.thumb_rgb);
+                                if b.last_thumb_hash.as_deref() != Some(hash.as_str())
+                                    && store.write_thumbnail(&id, &comp.thumb_rgb).is_ok()
+                                {
+                                    b.last_thumb_hash = Some(hash);
                                 }
                             }
-                            Err(e) => {
-                                save_ok = false;
-                                let msg = e.to_string();
-                                b.saving = false;
-                                b.save_error = Some(msg.clone());
-                                self.toast_save_error(msg);
-                            }
+                        }
+                        Err(e) => {
+                            save_ok = false;
+                            let msg = e.to_string();
+                            b.saving = false;
+                            b.save_error = Some(msg.clone());
+                            self.toast_save_error(msg);
                         }
                     }
                 }
@@ -522,18 +520,18 @@ impl WatchFaceApp {
         if let Some(vp) = maximized {
             self.settings.maximized = vp;
         }
-        if !self.settings.maximized {
-            if let Some(r) = inner_rect {
-                if r.width() >= 1024.0 && r.height() >= 700.0 {
-                    self.settings.window_width = r.width();
-                    self.settings.window_height = r.height();
-                }
-            }
+        if !self.settings.maximized
+            && let Some(r) = inner_rect
+            && r.width() >= 1024.0
+            && r.height() >= 700.0
+        {
+            self.settings.window_width = r.width();
+            self.settings.window_height = r.height();
         }
-        if let Some(store) = &self.store {
-            if let Err(e) = store.save_settings(&self.settings) {
-                log::warn!("could not save settings: {e}");
-            }
+        if let Some(store) = &self.store
+            && let Err(e) = store.save_settings(&self.settings)
+        {
+            log::warn!("could not save settings: {e}");
         }
         save_ok
     }
@@ -554,25 +552,25 @@ impl WatchFaceApp {
         let mut submit: Option<ComputeRequest> = None;
         if let Some(b) = self.builder.as_mut() {
             b.now = now;
-            if let Some(due) = b.save_due {
-                if now >= due {
-                    b.save_due = None;
-                    if b.dirty && b.read_only.is_none() {
-                        need_save = true;
-                    }
+            if let Some(due) = b.save_due
+                && now >= due
+            {
+                b.save_due = None;
+                if b.dirty && b.read_only.is_none() {
+                    need_save = true;
                 }
             }
-            if let Some(due) = b.compute_due {
-                if now >= due {
-                    b.compute_due = None;
-                    if b.last_submitted_generation < b.generation {
-                        submit = Some(ComputeRequest {
-                            generation: b.generation,
-                            project: b.project.clone(),
-                            fonts: b.fonts.clone(),
-                            source: b.bg_source.clone(),
-                        });
-                    }
+            if let Some(due) = b.compute_due
+                && now >= due
+            {
+                b.compute_due = None;
+                if b.last_submitted_generation < b.generation {
+                    submit = Some(ComputeRequest {
+                        generation: b.generation,
+                        project: b.project.clone(),
+                        fonts: b.fonts.clone(),
+                        source: b.bg_source.clone(),
+                    });
                 }
             }
         }
@@ -847,16 +845,12 @@ impl WatchFaceApp {
                         }
                     }
                 }
-                if start_rename {
-                    if let Some(b) = self.builder.as_mut() {
-                        b.rename_buf = Some(b.project.name.clone());
-                        b.rename_focus = true;
-                    }
+                if start_rename && let Some(b) = self.builder.as_mut() {
+                    b.rename_buf = Some(b.project.name.clone());
+                    b.rename_focus = true;
                 }
-                if rename_cancel {
-                    if let Some(b) = self.builder.as_mut() {
-                        b.rename_buf = None;
-                    }
+                if rename_cancel && let Some(b) = self.builder.as_mut() {
+                    b.rename_buf = None;
                 }
                 if let Some(buf) = rename_commit {
                     self.commit_project_rename(buf);

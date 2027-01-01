@@ -1096,7 +1096,9 @@ mod tests {
         // The white dial artwork is present.
         let white = icon
             .rgba
-            .chunks_exact(4)
+            .as_chunks::<4>()
+            .0
+            .iter()
             .filter(|p| p[3] == 255 && p[0] > 200 && p[1] > 200 && p[2] > 200)
             .count();
         assert!(white > 20, "expected white dial pixels, got {white}");

@@ -151,7 +151,13 @@ fn no_elements_reports_element_stream_bad() {
     assert_eq!(comp.stats.element_count, 0);
     // Direct preview still exists so editing can continue.
     assert_eq!(comp.face_rgb.len(), (CANVAS_W * CANVAS_H * 3) as usize);
-    assert!(comp.face_rgb.chunks_exact(3).all(|c| c == [0, 0, 0]));
+    assert!(
+        comp.face_rgb
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .all(|c| c == &[0, 0, 0])
+    );
 }
 
 #[test]

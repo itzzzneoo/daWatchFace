@@ -468,7 +468,7 @@ pub fn render_background_rgb(src: Option<&image::RgbaImage>, params: &Background
 
 fn encode_pixels(rgb: &[u8]) -> (Vec<Pixel>, Result<Vec<u8>, BackgroundError>) {
     let mut pixels = Vec::with_capacity((CANVAS_W * CANVAS_H) as usize);
-    for chunk in rgb.chunks_exact(3) {
+    for chunk in rgb.as_chunks::<3>().0 {
         pixels.push(Pixel {
             a: 0xFF,
             v: Rgb565::from_rgb8(chunk[0], chunk[1], chunk[2]),

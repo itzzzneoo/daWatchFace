@@ -326,10 +326,8 @@ impl WatchFaceApp {
             }
             return;
         }
-        if dismissed {
-            if let Some(b) = self.builder.as_mut() {
-                b.dialog = BuilderDialog::None;
-            }
+        if dismissed && let Some(b) = self.builder.as_mut() {
+            b.dialog = BuilderDialog::None;
         }
     }
 
@@ -458,10 +456,8 @@ impl WatchFaceApp {
             });
 
         let dismissed = mr.should_close() || close;
-        if dismissed {
-            if let Some(b) = self.builder.as_mut() {
-                b.dialog = BuilderDialog::None;
-            }
+        if dismissed && let Some(b) = self.builder.as_mut() {
+            b.dialog = BuilderDialog::None;
         }
         if open_bt_settings {
             crate::platform::open_bluetooth_settings();

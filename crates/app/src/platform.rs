@@ -55,7 +55,9 @@ pub fn reveal_in_folder(path: &Path) {
                 .map(|p| p.to_path_buf())
                 .unwrap_or(target.clone())
         };
-        let _ = Command::new("xdg-open").arg(folder).spawn();
+        if Command::new("xdg-open").arg(&folder).spawn().is_err() {
+            let _ = Command::new("gio").arg("open").arg(folder).spawn();
+        }
     }
 }
 
@@ -78,9 +80,26 @@ pub fn open_bluetooth_settings() {
     }
     #[cfg(all(unix, not(target_os = "macos")))]
     {
-        let _ = Command::new("gnome-control-center")
-            .arg("bluetooth")
-            .spawn();
+        const GNOME: (&str, &[&str]) = ("gnome-control-center", &["bluetooth"]);
+        const KDE: (&str, &[&str]) = ("systemsettings", &["kcm_bluetooth"]);
+        const KDE5: (&str, &[&str]) = ("systemsettings5", &["kcm_bluetooth"]);
+        const BLUEMAN: (&str, &[&str]) = ("blueman-manager", &[]);
+        const BLUEBERRY: (&str, &[&str]) = ("blueberry", &[]);
+
+        let desktop = std::env::var("XDG_CURRENT_DESKTOP")
+            .unwrap_or_default()
+            .to_ascii_lowercase();
+        let prefer_kde = desktop.contains("kde") || desktop.contains("plasma");
+        let candidates: &[(&str, &[&str])] = if prefer_kde {
+            &[KDE, KDE5, BLUEMAN, GNOME, BLUEBERRY]
+        } else {
+            &[GNOME, KDE, KDE5, BLUEMAN, BLUEBERRY]
+        };
+        for (program, args) in candidates {
+            if Command::new(program).args(*args).spawn().is_ok() {
+                break;
+            }
+        }
     }
 }
 

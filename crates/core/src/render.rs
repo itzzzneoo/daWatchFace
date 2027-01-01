@@ -55,7 +55,7 @@ pub fn blend_over(dst: &mut [u8], colour: Rgb565, a: u8) {
 /// Convert opaque RGB8 pixels into RGB565 [`Pixel`]s.
 pub fn rgb_to_rgb565_pixels(rgb: &[u8]) -> Vec<Pixel> {
     let mut out = Vec::with_capacity(rgb.len() / 3);
-    for chunk in rgb.chunks_exact(3) {
+    for chunk in rgb.as_chunks::<3>().0 {
         out.push(Pixel {
             a: 0xFF,
             v: Rgb565::from_rgb8(chunk[0], chunk[1], chunk[2]),

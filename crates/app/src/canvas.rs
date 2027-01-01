@@ -735,28 +735,26 @@ struct Cmds {
 /// Map the pointer drag start onto a handle gesture or a body move.
 fn start_drag_at(b: &mut BuilderState, map: &CanvasMap, press: Pos2, shift: bool) {
     let (cx, cy) = map.screen_to_canvas(press);
-    if b.read_only.is_none() {
-        if let Some(sel) = b.selected_element().cloned() {
-            if let Some(g) = element_geometry(&b.project, &b.fonts, &sel) {
-                if let Some(handle) = handle_at(map, &g, press) {
-                    b.begin_tx();
-                    b.drag = Some(DragState::Resize {
-                        id: sel.id.clone(),
-                        handle,
-                        press_screen: press,
-                        start: ResizeStart {
-                            x: sel.x,
-                            y: sel.y,
-                            bw: g.bounds.2 as f32,
-                            bh: g.bounds.3 as f32,
-                            size: sel.style.size_px,
-                        },
-                        moved: false,
-                    });
-                    return;
-                }
-            }
-        }
+    if b.read_only.is_none()
+        && let Some(sel) = b.selected_element().cloned()
+        && let Some(g) = element_geometry(&b.project, &b.fonts, &sel)
+        && let Some(handle) = handle_at(map, &g, press)
+    {
+        b.begin_tx();
+        b.drag = Some(DragState::Resize {
+            id: sel.id.clone(),
+            handle,
+            press_screen: press,
+            start: ResizeStart {
+                x: sel.x,
+                y: sel.y,
+                bw: g.bounds.2 as f32,
+                bh: g.bounds.3 as f32,
+                size: sel.style.size_px,
+            },
+            moved: false,
+        });
+        return;
     }
     let hits = elements_at(&b.project, &b.fonts, (cx, cy));
     let Some(id) = choose_hit(&hits, b.selection.as_deref(), shift) else {
@@ -773,19 +771,19 @@ fn start_drag_at(b: &mut BuilderState, map: &CanvasMap, press: Pos2, shift: bool
     if b.read_only.is_some() {
         return;
     }
-    if let Some(el) = b.project.elements.iter().find(|e| e.id == id).cloned() {
-        if let Some(g) = element_geometry(&b.project, &b.fonts, &el) {
-            b.begin_tx();
-            b.drag = Some(DragState::Move {
-                id,
-                press_screen: press,
-                start_x: el.x,
-                start_y: el.y,
-                bw: g.bounds.2 as f32,
-                bh: g.bounds.3 as f32,
-                moved: false,
-            });
-        }
+    if let Some(el) = b.project.elements.iter().find(|e| e.id == id).cloned()
+        && let Some(g) = element_geometry(&b.project, &b.fonts, &el)
+    {
+        b.begin_tx();
+        b.drag = Some(DragState::Move {
+            id,
+            press_screen: press,
+            start_x: el.x,
+            start_y: el.y,
+            bw: g.bounds.2 as f32,
+            bh: g.bounds.3 as f32,
+            moved: false,
+        });
     }
 }
 
@@ -840,20 +838,18 @@ fn advance_drag(b: &mut BuilderState, cur: Pos2, scale: f32, alt: bool) {
             let idc = id.clone();
             let handle = *handle;
             let start_c = start.clone();
-            if let Some(el) = b.project.elements.iter().find(|e| e.id == idc).cloned() {
-                if let Some((x, y, size)) =
+            if let Some(el) = b.project.elements.iter().find(|e| e.id == idc).cloned()
+                && let Some((x, y, size)) =
                     resize_element(&b.project, &b.fonts, &el, handle, &start_c, delta)
-                {
-                    if x != el.x || y != el.y || size != el.style.size_px {
-                        b.edit_live(|p| {
-                            if let Some(e) = p.elements.iter_mut().find(|e| e.id == idc) {
-                                e.x = x;
-                                e.y = y;
-                                e.style.size_px = size;
-                            }
-                        });
+                && (x != el.x || y != el.y || size != el.style.size_px)
+            {
+                b.edit_live(|p| {
+                    if let Some(e) = p.elements.iter_mut().find(|e| e.id == idc) {
+                        e.x = x;
+                        e.y = y;
+                        e.style.size_px = size;
                     }
-                }
+                });
             }
         }
     }
@@ -937,60 +933,58 @@ impl WatchFaceApp {
                 map.canvas_rect_to_screen(0.0, 0.0, CANVAS_W as f32, CANVAS_H as f32);
 
             // Hover outline for an unselected element.
-            if !dialog_open && b.drag.is_none() {
-                if let Some(hid) = b.hover.clone() {
-                    if b.selection.as_deref() != Some(hid.as_str()) {
-                        if let Some(el) = b.project.elements.iter().find(|e| e.id == hid) {
-                            if let Some(g) = element_geometry(&b.project, &b.fonts, el) {
-                                painter.rect_stroke(
-                                    bounds_screen_rect(&map, &g).expand(1.5),
-                                    CornerRadius::same(2),
-                                    Stroke::new(1.0, theme::accent_alpha(110)),
-                                    StrokeKind::Inside,
-                                );
-                            }
-                        }
-                    }
-                }
+            if !dialog_open
+                && b.drag.is_none()
+                && let Some(hid) = b.hover.clone()
+                && b.selection.as_deref() != Some(hid.as_str())
+                && let Some(el) = b.project.elements.iter().find(|e| e.id == hid)
+                && let Some(g) = element_geometry(&b.project, &b.fonts, el)
+            {
+                painter.rect_stroke(
+                    bounds_screen_rect(&map, &g).expand(1.5),
+                    CornerRadius::same(2),
+                    Stroke::new(1.0, theme::accent_alpha(110)),
+                    StrokeKind::Inside,
+                );
             }
 
             // Selection outline, handles and colon hint.
-            if let Some(sel) = b.selected_element().cloned() {
-                if let Some(g) = element_geometry(&b.project, &b.fonts, &sel) {
-                    painter.rect_stroke(
-                        bounds_screen_rect(&map, &g),
-                        CornerRadius::same(1),
-                        Stroke::new(1.5, theme::ACCENT),
-                        StrokeKind::Middle,
-                    );
-                    if b.read_only.is_none() {
-                        for h in HandleKind::ALL {
-                            let c = handle_screen_pos(&map, &g, h);
-                            let hr = Rect::from_center_size(c, Vec2::splat(HANDLE_SIZE));
-                            painter.rect_filled(
-                                hr.expand(1.0),
-                                CornerRadius::same(1),
-                                Color32::from_black_alpha(70),
-                            );
-                            painter.rect(
-                                hr,
-                                CornerRadius::same(1),
-                                Color32::WHITE,
-                                Stroke::new(1.5, theme::ACCENT),
-                                StrokeKind::Inside,
-                            );
-                        }
+            if let Some(sel) = b.selected_element().cloned()
+                && let Some(g) = element_geometry(&b.project, &b.fonts, &sel)
+            {
+                painter.rect_stroke(
+                    bounds_screen_rect(&map, &g),
+                    CornerRadius::same(1),
+                    Stroke::new(1.5, theme::ACCENT),
+                    StrokeKind::Middle,
+                );
+                if b.read_only.is_none() {
+                    for h in HandleKind::ALL {
+                        let c = handle_screen_pos(&map, &g, h);
+                        let hr = Rect::from_center_size(c, Vec2::splat(HANDLE_SIZE));
+                        painter.rect_filled(
+                            hr.expand(1.0),
+                            CornerRadius::same(1),
+                            Color32::from_black_alpha(70),
+                        );
+                        painter.rect(
+                            hr,
+                            CornerRadius::same(1),
+                            Color32::WHITE,
+                            Stroke::new(1.5, theme::ACCENT),
+                            StrokeKind::Inside,
+                        );
                     }
-                    if sel.time_spec().layout == TimeLayout::Row {
-                        let gap_l = (g.positions[1].0 + g.cell_w as i32) as f32;
-                        let gap_r = g.positions[2].0 as f32;
-                        let mid_x = (gap_l + gap_r) * 0.5;
-                        let mid_y = g.positions[0].1 as f32 + g.cell_h as f32 * 0.5;
-                        let c = map.canvas_to_screen(mid_x, mid_y);
-                        let dot = theme::accent_alpha(120);
-                        painter.circle_filled(Pos2::new(c.x, c.y - 7.0), 2.2, dot);
-                        painter.circle_filled(Pos2::new(c.x, c.y + 7.0), 2.2, dot);
-                    }
+                }
+                if sel.time_spec().layout == TimeLayout::Row {
+                    let gap_l = (g.positions[1].0 + g.cell_w as i32) as f32;
+                    let gap_r = g.positions[2].0 as f32;
+                    let mid_x = (gap_l + gap_r) * 0.5;
+                    let mid_y = g.positions[0].1 as f32 + g.cell_h as f32 * 0.5;
+                    let c = map.canvas_to_screen(mid_x, mid_y);
+                    let dot = theme::accent_alpha(120);
+                    painter.circle_filled(Pos2::new(c.x, c.y - 7.0), 2.2, dot);
+                    painter.circle_filled(Pos2::new(c.x, c.y + 7.0), 2.2, dot);
                 }
             }
 
@@ -1025,21 +1019,18 @@ impl WatchFaceApp {
             if let Some(DragState::Resize {
                 id, moved: true, ..
             }) = &b.drag
+                && let Some(el) = b.project.elements.iter().find(|e| e.id == *id)
+                && let Some(g) = element_geometry(&b.project, &b.fonts, el)
             {
-                if let Some(el) = b.project.elements.iter().find(|e| e.id == *id) {
-                    if let Some(g) = element_geometry(&b.project, &b.fonts, el) {
-                        let txt =
-                            format!("{} px · {} × {}", el.style.size_px, g.bounds.2, g.bounds.3);
-                        if let Some(cur) = ui.input(|i| i.pointer.latest_pos()) {
-                            let x = (cur.x + 16.0)
-                                .min(top_area.right() - 170.0)
-                                .max(top_area.left() + 4.0);
-                            let y = (cur.y + 18.0)
-                                .min(top_area.bottom() - 32.0)
-                                .max(top_area.top() + 4.0);
-                            paint_tooltip(&painter, Pos2::new(x, y), &txt);
-                        }
-                    }
+                let txt = format!("{} px · {} × {}", el.style.size_px, g.bounds.2, g.bounds.3);
+                if let Some(cur) = ui.input(|i| i.pointer.latest_pos()) {
+                    let x = (cur.x + 16.0)
+                        .min(top_area.right() - 170.0)
+                        .max(top_area.left() + 4.0);
+                    let y = (cur.y + 18.0)
+                        .min(top_area.bottom() - 32.0)
+                        .max(top_area.top() + 4.0);
+                    paint_tooltip(&painter, Pos2::new(x, y), &txt);
                 }
             }
 
@@ -1194,13 +1185,12 @@ impl WatchFaceApp {
                 && !b.panning
                 && !space_down
                 && b.drag.is_none()
+                && let Some(press) = ui.input(|i| i.pointer.press_origin())
+                && top_area.contains(press)
+                && !bar_rect.contains(press)
             {
-                if let Some(press) = ui.input(|i| i.pointer.press_origin()) {
-                    if top_area.contains(press) && !bar_rect.contains(press) {
-                        let shift = ui.input(|i| i.modifiers.shift);
-                        start_drag_at(b, &map, press, shift);
-                    }
-                }
+                let shift = ui.input(|i| i.modifiers.shift);
+                start_drag_at(b, &map, press, shift);
             }
 
             // -- active drag -------------------------------------------------
@@ -1247,15 +1237,13 @@ impl WatchFaceApp {
                             let (cx, cy) = map.screen_to_canvas(pos);
                             let mut hover: Option<String> = None;
                             let mut cursor = CursorIcon::Default;
-                            if b.read_only.is_none() {
-                                if let Some(sel) = b.selected_element() {
-                                    if let Some(g) = element_geometry(&b.project, &b.fonts, sel) {
-                                        if let Some(h) = handle_at(&map, &g, pos) {
-                                            hover = Some(sel.id.clone());
-                                            cursor = handle_cursor(h);
-                                        }
-                                    }
-                                }
+                            if b.read_only.is_none()
+                                && let Some(sel) = b.selected_element()
+                                && let Some(g) = element_geometry(&b.project, &b.fonts, sel)
+                                && let Some(h) = handle_at(&map, &g, pos)
+                            {
+                                hover = Some(sel.id.clone());
+                                cursor = handle_cursor(h);
                             }
                             if hover.is_none() {
                                 let hits = elements_at(&b.project, &b.fonts, (cx, cy));
@@ -1282,29 +1270,27 @@ impl WatchFaceApp {
                 && b.drag.is_none()
                 && !space_down
                 && canvas_resp.clicked()
+                && let Some(pos) = canvas_resp.interact_pointer_pos()
+                && !bar_rect.contains(pos)
             {
-                if let Some(pos) = canvas_resp.interact_pointer_pos() {
-                    if !bar_rect.contains(pos) {
-                        let (cx, cy) = map.screen_to_canvas(pos);
-                        let inside = (0.0..CANVAS_W as f32).contains(&cx)
-                            && (0.0..CANVAS_H as f32).contains(&cy);
-                        let hits = if inside {
-                            elements_at(&b.project, &b.fonts, (cx, cy))
-                        } else {
-                            Vec::new()
-                        };
-                        let shift = ui.input(|i| i.modifiers.shift);
-                        let new_sel = choose_hit(&hits, b.selection.as_deref(), shift);
-                        if b.selection != new_sel {
-                            b.selection = new_sel;
-                            b.el_hex = None;
-                            b.el_fit_error = None;
-                            b.rename_buf = None;
-                            b.el_rename_id = None;
-                            b.el_rename_buf = None;
-                            b.el_rename_error = None;
-                        }
-                    }
+                let (cx, cy) = map.screen_to_canvas(pos);
+                let inside =
+                    (0.0..CANVAS_W as f32).contains(&cx) && (0.0..CANVAS_H as f32).contains(&cy);
+                let hits = if inside {
+                    elements_at(&b.project, &b.fonts, (cx, cy))
+                } else {
+                    Vec::new()
+                };
+                let shift = ui.input(|i| i.modifiers.shift);
+                let new_sel = choose_hit(&hits, b.selection.as_deref(), shift);
+                if b.selection != new_sel {
+                    b.selection = new_sel;
+                    b.el_hex = None;
+                    b.el_fit_error = None;
+                    b.rename_buf = None;
+                    b.el_rename_id = None;
+                    b.el_rename_buf = None;
+                    b.el_rename_error = None;
                 }
             }
 
@@ -1426,34 +1412,31 @@ impl WatchFaceApp {
 
                 // Direct mutations (ignored for read-only projects).
                 if b.read_only.is_none() {
-                    if let Some((dx, dy)) = c.nudge {
-                        if let Some(sel) = b.selected_element().cloned() {
-                            if let Some(g) = element_geometry(&b.project, &b.fonts, &sel) {
-                                let (nx, ny) =
-                                    clamp_xy(g.bounds.2, g.bounds.3, sel.x + dx, sel.y + dy);
-                                if nx != sel.x || ny != sel.y {
-                                    let id = sel.id.clone();
-                                    b.edit(|p| {
-                                        if let Some(e) = p.elements.iter_mut().find(|e| e.id == id)
-                                        {
-                                            e.x = nx;
-                                            e.y = ny;
-                                        }
-                                    });
-                                    b.guides.clear();
+                    if let Some((dx, dy)) = c.nudge
+                        && let Some(sel) = b.selected_element().cloned()
+                        && let Some(g) = element_geometry(&b.project, &b.fonts, &sel)
+                    {
+                        let (nx, ny) = clamp_xy(g.bounds.2, g.bounds.3, sel.x + dx, sel.y + dy);
+                        if nx != sel.x || ny != sel.y {
+                            let id = sel.id.clone();
+                            b.edit(|p| {
+                                if let Some(e) = p.elements.iter_mut().find(|e| e.id == id) {
+                                    e.x = nx;
+                                    e.y = ny;
                                 }
-                            }
+                            });
+                            b.guides.clear();
                         }
                     }
-                    if c.delete {
-                        if let Some(id) = b.selection.clone() {
-                            b.delete_element(&id);
-                        }
+                    if c.delete
+                        && let Some(id) = b.selection.clone()
+                    {
+                        b.delete_element(&id);
                     }
-                    if c.duplicate {
-                        if let Some(id) = b.selection.clone() {
-                            b.duplicate_element(&id);
-                        }
+                    if c.duplicate
+                        && let Some(id) = b.selection.clone()
+                    {
+                        b.duplicate_element(&id);
                     }
                     if let Some(id) = b.selection.clone() {
                         if c.z_up {

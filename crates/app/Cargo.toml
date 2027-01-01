@@ -23,5 +23,12 @@ rfd.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
-ureq.workspace = true
 uuid.workspace = true
+
+# Windows keeps using the OS TLS stack (SChannel). Other targets bundle rustls
+# (aws-lc-rs) so Linux builds need no system OpenSSL.
+[target.'cfg(windows)'.dependencies]
+ureq = { workspace = true, features = ["native-tls", "gzip"] }
+
+[target.'cfg(not(windows))'.dependencies]
+ureq = { workspace = true, features = ["rustls", "gzip"] }

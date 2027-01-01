@@ -118,10 +118,22 @@ impl StoreCheckWorker {
     }
 }
 
-fn build_agent() -> ureq::Agent {
-    let tls = ureq::tls::TlsConfig::builder()
+#[cfg(windows)]
+fn tls_config() -> ureq::tls::TlsConfig {
+    ureq::tls::TlsConfig::builder()
         .provider(ureq::tls::TlsProvider::NativeTls)
-        .build();
+        .build()
+}
+
+#[cfg(not(windows))]
+fn tls_config() -> ureq::tls::TlsConfig {
+    ureq::tls::TlsConfig::builder()
+        .provider(ureq::tls::TlsProvider::Rustls)
+        .build()
+}
+
+fn build_agent() -> ureq::Agent {
+    let tls = tls_config();
     let config = ureq::Agent::config_builder()
         .tls_config(tls)
         .timeout_global(Some(HTTP_TIMEOUT))
@@ -175,10 +187,10 @@ fn get_bytes(agent: &ureq::Agent, url: &str, limit: u64) -> Result<Vec<u8>, Stri
     let mut last_error = String::new();
     for attempt in 1..=MAX_ATTEMPTS {
         let result = agent.get(url).call().and_then(|mut resp| {
-            if let Some(len) = resp.body().content_length() {
-                if len > limit {
-                    return Err(ureq::Error::BodyExceedsLimit(limit));
-                }
+            if let Some(len) = resp.body().content_length()
+                && len > limit
+            {
+                return Err(ureq::Error::BodyExceedsLimit(limit));
             }
             resp.body_mut().with_config().limit(limit).read_to_vec()
         });

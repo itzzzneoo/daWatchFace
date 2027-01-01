@@ -184,10 +184,10 @@ impl WatchFaceApp {
                 "Images (PNG, JPEG, WebP, BMP)",
                 &["png", "jpg", "jpeg", "webp", "bmp"],
             );
-        if let Some(dir) = self.settings.last_import_dir.as_deref() {
-            if !dir.is_empty() {
-                dlg = dlg.set_directory(dir);
-            }
+        if let Some(dir) = self.settings.last_import_dir.as_deref()
+            && !dir.is_empty()
+        {
+            dlg = dlg.set_directory(dir);
         }
         if let Some(path) = dlg.pick_file() {
             self.import_background_from_path(ctx, &path);
@@ -198,10 +198,10 @@ impl WatchFaceApp {
         let mut dlg = rfd::FileDialog::new()
             .set_title("Import font")
             .add_filter("Fonts (TTF, OTF, TTC)", &["ttf", "otf", "ttc"]);
-        if let Some(dir) = self.settings.last_import_dir.as_deref() {
-            if !dir.is_empty() {
-                dlg = dlg.set_directory(dir);
-            }
+        if let Some(dir) = self.settings.last_import_dir.as_deref()
+            && !dir.is_empty()
+        {
+            dlg = dlg.set_directory(dir);
         }
         if let Some(path) = dlg.pick_file() {
             self.import_font_from_path(ctx, &path);
@@ -914,12 +914,11 @@ fn background_body(ui: &mut Ui, b: &mut BuilderState, fx: &mut SideEffects) {
                 let h = hex_now.clone();
                 b.edit(|p| p.background.fallback_colour = h);
             }
-            if let Some(new_hex) = hex_field(ui, &mut b.bg_hex, "bg_hex_field", &hex_now, 92.0) {
-                if new_hex != hex_now {
+            if let Some(new_hex) = hex_field(ui, &mut b.bg_hex, "bg_hex_field", &hex_now, 92.0)
+                && new_hex != hex_now {
                     hex_now = new_hex.clone();
                     b.edit(|p| p.background.fallback_colour = new_hex);
                 }
-            }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 let stored = Rgb565::from_hex(&hex_now)
                     .map(|c| c.to_hex())
@@ -1157,21 +1156,19 @@ fn focal_pad(ui: &mut Ui, b: &mut BuilderState) {
             if resp.drag_started() {
                 b.begin_tx();
             }
-            if resp.dragged() || resp.clicked() {
-                if let Some(pos) = resp.interact_pointer_pos() {
-                    let nx = (((pos.x - rect.left()) / rect.width()).clamp(0.0, 1.0) as f64
-                        * 1000.0)
-                        .round()
-                        / 1000.0;
-                    let ny = (((pos.y - rect.top()) / rect.height()).clamp(0.0, 1.0) as f64
-                        * 1000.0)
-                        .round()
-                        / 1000.0;
-                    b.edit_live(|p| {
-                        p.background.focal.x = nx;
-                        p.background.focal.y = ny;
-                    });
-                }
+            if (resp.dragged() || resp.clicked())
+                && let Some(pos) = resp.interact_pointer_pos()
+            {
+                let nx = (((pos.x - rect.left()) / rect.width()).clamp(0.0, 1.0) as f64 * 1000.0)
+                    .round()
+                    / 1000.0;
+                let ny = (((pos.y - rect.top()) / rect.height()).clamp(0.0, 1.0) as f64 * 1000.0)
+                    .round()
+                    / 1000.0;
+                b.edit_live(|p| {
+                    p.background.focal.x = nx;
+                    p.background.focal.y = ny;
+                });
             }
             if resp.drag_stopped() {
                 b.commit_tx();
@@ -1736,14 +1733,14 @@ fn elements_list(ui: &mut Ui, b: &mut BuilderState) {
             if handle_resp.drag_started() {
                 drag_started = true;
             }
-            if handle_resp.dragged() {
-                if let Some(pos) = handle_resp.interact_pointer_pos() {
-                    let target_r = (((pos.y - list_top) / pitch).floor() as i32)
-                        .clamp(0, (n - 1) as i32) as usize;
-                    let target_idx = n - 1 - target_r;
-                    if target_idx != proj_idx {
-                        move_req = Some((row.id.clone(), target_idx));
-                    }
+            if handle_resp.dragged()
+                && let Some(pos) = handle_resp.interact_pointer_pos()
+            {
+                let target_r =
+                    (((pos.y - list_top) / pitch).floor() as i32).clamp(0, (n - 1) as i32) as usize;
+                let target_idx = n - 1 - target_r;
+                if target_idx != proj_idx {
+                    move_req = Some((row.id.clone(), target_idx));
                 }
             }
             if handle_resp.drag_stopped() {
@@ -1766,12 +1763,12 @@ fn elements_list(ui: &mut Ui, b: &mut BuilderState) {
     if let Some((id, target)) = move_req {
         let target = target.min(n.saturating_sub(1));
         b.edit_live(|p| {
-            if let Some(cur) = p.elements.iter().position(|e| e.id == id) {
-                if cur != target {
-                    let el = p.elements.remove(cur);
-                    let ins = target.min(p.elements.len());
-                    p.elements.insert(ins, el);
-                }
+            if let Some(cur) = p.elements.iter().position(|e| e.id == id)
+                && cur != target
+            {
+                let el = p.elements.remove(cur);
+                let ins = target.min(p.elements.len());
+                p.elements.insert(ins, el);
             }
         });
     }
@@ -2399,8 +2396,8 @@ fn element_editor(ui: &mut Ui, b: &mut BuilderState, el: &Element, fx: &mut Side
                     }
                 });
             }
-            if let Some(new_hex) = hex_field(ui, &mut b.el_hex, "el_hex_field", &hex_now, 92.0) {
-                if new_hex != hex_now {
+            if let Some(new_hex) = hex_field(ui, &mut b.el_hex, "el_hex_field", &hex_now, 92.0)
+                && new_hex != hex_now {
                     hex_now = new_hex.clone();
                     let idc = id.clone();
                     b.edit(|p| {
@@ -2409,7 +2406,6 @@ fn element_editor(ui: &mut Ui, b: &mut BuilderState, el: &Element, fx: &mut Side
                         }
                     });
                 }
-            }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 if let Some(c) = Rgb565::from_hex(&hex_now) {
                     let label = ui.add(
