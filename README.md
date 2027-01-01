@@ -196,7 +196,7 @@ cargo build --release -p dawatchface-cli
 ## 💻 Command-line tool
 
 ```text
-daWatchFace CLI 1.1.0
+daWatchFace CLI 1.2.0
 
 USAGE:
   dawatchface-cli <command> [options]

@@ -1,6 +1,6 @@
-# Third-party notices for daWatchFace 1.1.0
+# Third-party notices for daWatchFace 1.2.0
 
-This file is the consolidated third-party notice file for daWatchFace 1.1.0.
+This file is the consolidated third-party notice file for daWatchFace 1.2.0.
 It ships with the source tree, is distributed alongside the release
 executables, and is the single notice file referenced by `README.md`.
 
